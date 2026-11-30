@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairEdge Digital — Smart Growth &amp; Trust</title>
+  <meta name="description" content="Qualified leads via Telegram Ads and Smart Bot automation across all languages and regions. Delivered directly to your WhatsApp or Telegram." />
+
+  <!-- Google Fonts: Inter (Latin & Cyrillic) + Heebo (Hebrew) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind with the exact "Smart Growth & Trust" brand palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBg: '#0F141E',
+            brandSurface: '#1F2937',
+            brandDeep: '#064E3B',
+            brandPrimary: '#10B981',
+            brandPrimaryHover: '#059669',
+            brandText: '#F3F4F6',
+            brandMuted: '#9CA3AF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Heebo', 'system-ui', '-apple-system', 'sans-serif'],
+            hebrew: ['Heebo', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-brandBg text-brandText font-sans antialiased selection:bg-brandPrimary/30 selection:text-brandText overflow-x-hidden">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-brandBg/90 backdrop-blur-md border-b border-brandSurface">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Name -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-brandDeep/70 border border-brandPrimary/40 flex items-center justify-center shrink-0 group-hover:border-brandPrimary transition-colors">
+          <svg class="w-4 h-4 text-brandPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 22 8.5 12 15 2 8.5 12 2"></polygon>
+            <polyline points="2 15.5 12 22 22 15.5"></polyline>
+          </svg>
+        </div>
+        <span class="font-bold text-sm sm:text-base tracking-tight text-brandText whitespace-nowrap">
+          FairEdge <span class="text-brandPrimary">Digital</span>
+        </span>
+      </a>
+
+      <!-- Right Controls: Language Switcher (EN | HE | RU) + Telegram Link -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Switcher in exact required order: EN | HE | RU -->
+        <div class="inline-flex items-center bg-brandSurface rounded-lg p-1 border border-white/10" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            data-lang-btn="en"
+            onclick="setLanguage('en')"
+            class="px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer"
+          >EN</button>
+          <button
+            type="button"
+            data-lang-btn="he"
+            onclick="setLanguage('he')"
+            class="px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer"
+          >HE</button>
+          <button
+            type="button"
+            data-lang-btn="ru"
+            onclick="setLanguage('ru')"
+            class="px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer"
+          >RU</button>
+        </div>
+
+        <!-- Direct Telegram Link -->
+        <a
+          href="https://t.me/dogdane"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-brandSurface hover:bg-brandDeep/60 border border-brandDeep text-xs sm:text-sm font-medium text-brandText transition-colors whitespace-nowrap"
+        >
+          <svg class="w-4 h-4 text-brandPrimary shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
+          <span class="hidden sm:inline">@dogdane</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION (ABOVE THE FOLD) ==================== -->
+    <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 overflow-hidden">
+      <!-- Subtle ambient emerald glow -->
+      <div class="pointer-events-none absolute -top-24 start-1/2 -translate-x-1/2 w-[36rem] h-[20rem] rounded-full bg-brandDeep/35 blur-3xl"></div>
+
+      <div class="relative max-w-4xl mx-auto text-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brandDeep/50 border border-brandPrimary/30 text-brandPrimary text-xs sm:text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-brandPrimary animate-pulse"></span>
+          <span data-i18n="heroBadge">Telegram Ads &amp; Smart Bot Automation</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-brandText leading-tight mb-5">
+          Qualified Leads for Your Business via Telegram Ads &amp; Smart Bot
+        </h1>
+
+        <!-- Brief 2-3 sentence explanation -->
+        <p data-i18n="heroSubtitle" class="max-w-2xl mx-auto text-base sm:text-lg text-brandMuted leading-relaxed mb-8">
+          We drive targeted traffic from Telegram Ads into a Smart Bot that filters out non-target inquiries 24/7. You receive ready-to-talk clients with clear needs directly in your WhatsApp or Telegram.
+        </p>
+
+        <!-- Primary & Secondary CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-md sm:max-w-none mx-auto">
+          <button
+            type="button"
+            onclick="openOrderModal()"
+            class="w-full sm:w-auto px-7 py-4 rounded-xl bg-brandPrimary hover:bg-brandPrimaryHover active:scale-[0.99] text-brandBg font-bold text-base shadow-lg shadow-brandPrimary/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span data-i18n="ctaOrder">Order Service</span>
+            <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <a
+            id="heroBotLink"
+            href="https://t.me/welcomedeskglobalbot?start=site_hero"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-6 py-4 rounded-xl bg-brandSurface/70 hover:bg-brandSurface border border-brandDeep hover:border-brandPrimary/50 text-brandText font-semibold text-base transition-all flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-brandPrimary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span data-i18n="ctaTestBot">Test the Bot</span>
+          </a>
+        </div>
+
+        <!-- Exact 3-Point Trust / Feature Strip -->
+        <div class="mt-8 pt-6 border-t border-brandSurface/80 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-brandMuted">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-brandPrimary font-bold">✓</span>
+            <span data-i18n="trust1">All languages &amp; regions</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-brandPrimary font-bold">✓</span>
+            <span data-i18n="trust2">Transparent system</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-brandPrimary font-bold">✓</span>
+            <span data-i18n="trust3">Launch in 3–5 days</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DETAILED EXPLANATION SECTION ==================== -->
+    <section class="py-12 sm:py-16 px-4 sm:px-6 border-t border-brandSurface/70">
+      <div class="max-w-5xl mx-auto space-y-16 sm:space-y-20">
+
+        <!-- SUB-SECTION A: How the System Works (3 Steps) -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span data-i18n="howLabel" class="text-xs font-semibold uppercase tracking-widest text-brandPrimary">The Mechanism</span>
+            <h2 data-i18n="howTitle" class="mt-2 text-2xl sm:text-3xl font-bold text-brandText">How the System Works</h2>
+            <p data-i18n="howSubtitle" class="mt-3 text-sm sm:text-base text-brandMuted">
+              Three clear steps from ad impression to a qualified client in your messenger.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Step 1 -->
+            <div class="bg-brandSurface rounded-2xl p-6 border border-brandDeep/80 hover:border-brandPrimary/50 transition-colors flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-brandDeep text-brandPrimary font-bold text-base flex items-center justify-center">01</span>
+                <span data-i18n="step1Tag" class="text-xs font-medium px-2.5 py-1 rounded-md bg-brandBg text-brandMuted">Traffic</span>
+              </div>
+              <h3 data-i18n="step1Title" class="text-lg font-bold text-brandText mb-2">Targeted Telegram Ads</h3>
+              <p data-i18n="step1Desc" class="text-sm text-brandMuted leading-relaxed">
+                Attracting your ideal audience in any region and language directly inside relevant channels—without overheated ad auctions.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-brandSurface rounded-2xl p-6 border border-brandDeep/80 hover:border-brandPrimary/50 transition-colors flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-brandDeep text-brandPrimary font-bold text-base flex items-center justify-center">02</span>
+                <span data-i18n="step2Tag" class="text-xs font-medium px-2.5 py-1 rounded-md bg-brandBg text-brandMuted">Qualification</span>
+              </div>
+              <h3 data-i18n="step2Title" class="text-lg font-bold text-brandText mb-2">Qualification via Smart Bot</h3>
+              <p data-i18n="step2Desc" class="text-sm text-brandMuted leading-relaxed">
+                A Smart Bot engages every prospect immediately, asks the right questions, and filters out non-target inquiries automatically.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-brandSurface rounded-2xl p-6 border border-brandDeep/80 hover:border-brandPrimary/50 transition-colors flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-brandDeep text-brandPrimary font-bold text-base flex items-center justify-center">03</span>
+                <span data-i18n="step3Tag" class="text-xs font-medium px-2.5 py-1 rounded-md bg-brandBg text-brandMuted">Delivery</span>
+              </div>
+              <h3 data-i18n="step3Title" class="text-lg font-bold text-brandText mb-2">Ready Lead in WhatsApp or Telegram</h3>
+              <p data-i18n="step3Desc" class="text-sm text-brandMuted leading-relaxed">
+                Qualified contacts with all their answers arrive in real time directly to your WhatsApp or Telegram.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-SECTION B: Why Businesses Choose FairEdge Digital (4 Cards) -->
+        <div class="bg-brandSurface/60 rounded-3xl p-6 sm:p-10 border border-brandSurface">
+          <div class="max-w-2xl mb-8">
+            <span data-i18n="whyLabel" class="text-xs font-semibold uppercase tracking-widest text-brandPrimary">Smart Growth &amp; Trust</span>
+            <h2 data-i18n="whyTitle" class="mt-2 text-2xl sm:text-3xl font-bold text-brandText">Why Businesses Choose FairEdge Digital</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-brandBg/60 rounded-2xl p-5 border border-brandDeep/60 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brandDeep/80 border border-brandPrimary/30 flex items-center justify-center shrink-0 text-brandPrimary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="why1Title" class="font-bold text-brandText text-base mb-1.5">Lower Competition &amp; Direct Reach</h3>
+                <p data-i18n="why1Desc" class="text-sm text-brandMuted leading-relaxed">
+                  Reach active, paying audiences in Telegram channels without competing in overcrowded social media feeds.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-brandBg/60 rounded-2xl p-5 border border-brandDeep/60 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brandDeep/80 border border-brandPrimary/30 flex items-center justify-center shrink-0 text-brandPrimary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="why2Title" class="font-bold text-brandText text-base mb-1.5">Zero Time Wasted on "Just Asking"</h3>
+                <p data-i18n="why2Desc" class="text-sm text-brandMuted leading-relaxed">
+                  The Smart Bot pre-qualifies leads 24/7 so your team only spends time on prospects who match your service and budget.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-brandBg/60 rounded-2xl p-5 border border-brandDeep/60 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brandDeep/80 border border-brandPrimary/30 flex items-center justify-center shrink-0 text-brandPrimary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="why3Title" class="font-bold text-brandText text-base mb-1.5">Transparent System</h3>
+                <p data-i18n="why3Desc" class="text-sm text-brandMuted leading-relaxed">
+                  Clear tracking at every step—from the initial ad click to the incoming lead notification in your WhatsApp or Telegram.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-brandBg/60 rounded-2xl p-5 border border-brandDeep/60 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brandDeep/80 border border-brandPrimary/30 flex items-center justify-center shrink-0 text-brandPrimary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="why4Title" class="font-bold text-brandText text-base mb-1.5">Global Reach</h3>
+                <p data-i18n="why4Desc" class="text-sm text-brandMuted leading-relaxed">
+                  Funnels built for any language and region—whether you serve a single city or multiple international markets.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-SECTION C: How It Looks in Practice (Renovation & Construction Example) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span data-i18n="caseLabel" class="inline-block text-xs font-semibold uppercase tracking-widest text-brandPrimary bg-brandDeep/50 border border-brandPrimary/30 px-3 py-1 rounded-full">
+              How It Looks in Practice
+            </span>
+            <h2 data-i18n="caseTitle" class="text-2xl sm:text-3xl font-bold text-brandText">
+              Example: Renovation &amp; Construction Funnel
+            </h2>
+            <p data-i18n="caseIntro" class="text-sm sm:text-base text-brandMuted leading-relaxed">
+              Instead of answering dozens of vague "How much does a renovation cost?" messages, the contractor gets a structured brief directly from the Smart Bot.
+            </p>
+            <ul class="space-y-2.5 text-sm text-brandText pt-1">
+              <li class="flex items-start gap-2.5">
+                <span class="text-brandPrimary font-bold mt-0.5">1.</span>
+                <span data-i18n="caseBullet1"><strong>Project type:</strong> Full apartment renovation, bathroom/kitchen, or cosmetic work.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brandPrimary font-bold mt-0.5">2.</span>
+                <span data-i18n="caseBullet2"><strong>Location &amp; scale:</strong> City/area and approximate size of the property.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brandPrimary font-bold mt-0.5">3.</span>
+                <span data-i18n="caseBullet3"><strong>Timeline &amp; budget:</strong> Planned start date, budget range, and verified contact.</span>
+              </li>
+            </ul>
+            <p data-i18n="caseResult" class="text-xs sm:text-sm text-brandPrimary font-medium pt-2">
+              Result: A ready-to-call lead lands directly in the contractor's WhatsApp or Telegram.
+            </p>
+          </div>
+
+          <!-- Visual Mockup of Incoming Qualified Lead Notification -->
+          <div class="lg:col-span-6">
+            <div class="bg-brandSurface rounded-2xl p-5 sm:p-6 border border-brandDeep shadow-xl">
+              <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brandPrimary"></span>
+                  <span data-i18n="mockHeader" class="text-xs sm:text-sm font-semibold text-brandText">New Qualified Lead · Smart Bot</span>
+                </div>
+                <span data-i18n="mockBadge" class="text-xs font-mono text-brandPrimary bg-brandDeep/60 px-2.5 py-0.5 rounded whitespace-nowrap">WhatsApp / TG</span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between gap-4 py-1.5 border-b border-white/5">
+                  <span data-i18n="mockK1" class="text-brandMuted">Project type</span>
+                  <span data-i18n="mockV1" class="font-medium text-brandText text-end">Full Apartment Renovation</span>
+                </div>
+                <div class="flex justify-between gap-4 py-1.5 border-b border-white/5">
+                  <span data-i18n="mockK2" class="text-brandMuted">Location</span>
+                  <span data-i18n="mockV2" class="font-medium text-brandText text-end">Central District · 85 m²</span>
+                </div>
+                <div class="flex justify-between gap-4 py-1.5 border-b border-white/5">
+                  <span data-i18n="mockK3" class="text-brandMuted">Timeline</span>
+                  <span data-i18n="mockV3" class="font-medium text-brandText text-end">Within 30 days</span>
+                </div>
+                <div class="flex justify-between gap-4 py-1.5 border-b border-white/5">
+                  <span data-i18n="mockK4" class="text-brandMuted">Budget range</span>
+                  <span data-i18n="mockV4" class="font-medium text-brandText text-end">Confirmed</span>
+                </div>
+                <div class="flex justify-between gap-4 py-1.5">
+                  <span data-i18n="mockK5" class="text-brandMuted">Delivered to</span>
+                  <span data-i18n="mockV5" class="font-mono text-xs text-brandPrimary bg-brandBg px-2.5 py-0.5 rounded">WhatsApp &amp; Telegram</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== EMBEDDED SECOND ORDER FORM ==================== -->
+    <section id="order-section" class="py-12 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-brandSurface rounded-3xl p-6 sm:p-10 border border-brandDeep shadow-2xl">
+          <div class="text-center mb-7">
+            <h2 data-i18n="bottomFormTitle" class="text-2xl sm:text-3xl font-bold text-brandText">
+              Ready to get qualified leads?
+            </h2>
+            <p data-i18n="bottomFormSubtitle" class="mt-2.5 text-sm sm:text-base text-brandMuted">
+              Leave your name and contact. We will review your niche and reply with a clear launch plan.
+            </p>
+          </div>
+
+          <!-- Minimal 2-Field Form -->
+          <form id="bottomOrderForm" class="space-y-4" novalidate>
+            <!-- Anti-spam honeypot field -->
+            <div class="hidden" aria-hidden="true">
+              <label for="bottomWebsite">Website</label>
+              <input type="text" id="bottomWebsite" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div>
+              <label for="bottomName" data-i18n="labelName" class="block text-sm font-medium text-brandText mb-1.5">Your Name</label>
+              <input
+                type="text"
+                id="bottomName"
+                name="name"
+                required
+                data-i18n-placeholder="placeholderName"
+                placeholder="e.g., Daniel"
+                class="w-full px-4 py-3.5 rounded-xl bg-brandBg border border-white/15 focus:border-brandPrimary focus:ring-2 focus:ring-brandPrimary/30 outline-none text-brandText placeholder:text-brandMuted/70 text-base transition-all"
+              />
+            </div>
+
+            <div>
+              <label for="bottomContact" data-i18n="labelContact" class="block text-sm font-medium text-brandText mb-1.5">Contact (WhatsApp, Telegram, or Phone)</label>
+              <input
+                type="text"
+                id="bottomContact"
+                name="contact"
+                required
+                data-i18n-placeholder="placeholderContact"
+                placeholder="@username or +972 50-000-0000"
+                class="w-full px-4 py-3.5 rounded-xl bg-brandBg border border-white/15 focus:border-brandPrimary focus:ring-2 focus:ring-brandPrimary/30 outline-none text-brandText placeholder:text-brandMuted/70 text-base transition-all"
+              />
+            </div>
+
+            <!-- Inline Error Message -->
+            <p id="bottomFormError" class="hidden text-sm text-red-400 font-medium"></p>
+
+            <button
+              type="submit"
+              id="bottomSubmitBtn"
+              class="w-full py-4 rounded-xl bg-brandPrimary hover:bg-brandPrimaryHover active:scale-[0.99] text-brandBg font-bold text-base shadow-lg shadow-brandPrimary/20 transition-all cursor-pointer"
+            >
+              <span data-i18n="ctaOrder">Order Service</span>
+            </button>
+          </form>
+
+          <!-- Inline Success State -->
+          <div id="bottomFormSuccess" class="hidden text-center py-4 space-y-4">
+            <div class="w-14 h-14 rounded-full bg-brandDeep border border-brandPrimary/50 flex items-center justify-center mx-auto text-brandPrimary">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="successTitle" class="text-xl font-bold text-brandText">Request received!</h3>
+            <p data-i18n="successDesc" class="text-sm sm:text-base text-brandMuted">
+              We'll contact you shortly. Want to see how our Smart Bot works right now?
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a
+                href="https://t.me/welcomedeskglobalbot?start=site_bottom_success"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brandPrimary hover:bg-brandPrimaryHover text-brandBg font-bold text-sm transition-colors"
+                data-i18n="successBotBtn"
+              >Try Smart Bot in Telegram</a>
+              <button
+                type="button"
+                onclick="resetInlineForm()"
+                class="text-xs text-brandMuted hover:text-brandText underline cursor-pointer py-2"
+                data-i18n="sendAnother"
+              >Send another request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-brandSurface bg-brandBg py-10 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-sm bg-brandPrimary"></span>
+          <span class="font-bold text-brandText">FairEdge Digital — Smart Growth &amp; Trust</span>
+        </div>
+        <p data-i18n="footerSub" class="text-xs text-brandMuted">
+          Telegram Ads &amp; Smart Bot Lead Generation · Worldwide
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 text-sm">
+        <a href="mailto:fairedgemedia@gmail.com" class="text-brandMuted hover:text-brandPrimary transition-colors">
+          fairedgemedia@gmail.com
+        </a>
+        <a href="https://t.me/dogdane" target="_blank" rel="noopener noreferrer" class="text-brandMuted hover:text-brandPrimary transition-colors">
+          Telegram: @dogdane
+        </a>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs text-brandMuted">
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-brandText underline underline-offset-4 cursor-pointer" data-i18n="footerPrivacy">
+          Privacy Policy
+        </button>
+        <button type="button" onclick="openLegalModal('accessibility')" class="hover:text-brandText underline underline-offset-4 cursor-pointer" data-i18n="footerAccessibility">
+          Accessibility Statement
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: HERO ORDER FORM ==================== -->
+  <div
+    id="orderModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="relative w-full max-w-md bg-brandSurface rounded-2xl p-6 sm:p-7 border border-brandDeep shadow-2xl">
+      <!-- Close Button -->
+      <button
+        type="button"
+        onclick="closeOrderModal()"
+        aria-label="Close"
+        class="absolute top-4 end-4 w-9 h-9 rounded-lg bg-brandBg/70 hover:bg-brandBg text-brandMuted hover:text-brandText flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Modal Form State -->
+      <div id="modalFormWrapper">
+        <h3 id="modalTitle" data-i18n="modalTitle" class="text-xl font-bold text-brandText pe-8">Order Service</h3>
+        <p data-i18n="modalSubtitle" class="mt-1.5 text-sm text-brandMuted mb-5">
+          Leave your name and preferred contact — we will reply promptly.
+        </p>
+
+        <form id="heroOrderForm" class="space-y-4" novalidate>
+          <!-- Anti-spam honeypot field -->
+          <div class="hidden" aria-hidden="true">
+            <label for="modalWebsite">Website</label>
+            <input type="text" id="modalWebsite" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="modalName" data-i18n="labelName" class="block text-sm font-medium text-brandText mb-1.5">Your Name</label>
+            <input
+              type="text"
+              id="modalName"
+              name="name"
+              required
+              data-i18n-placeholder="placeholderName"
+              placeholder="e.g., Daniel"
+              class="w-full px-4 py-3 rounded-xl bg-brandBg border border-white/15 focus:border-brandPrimary focus:ring-2 focus:ring-brandPrimary/30 outline-none text-brandText placeholder:text-brandMuted/70 text-base transition-all"
+            />
+          </div>
+
+          <div>
+            <label for="modalContact" data-i18n="labelContact" class="block text-sm font-medium text-brandText mb-1.5">Contact (WhatsApp, Telegram, or Phone)</label>
+            <input
+              type="text"
+              id="modalContact"
+              name="contact"
+              required
+              data-i18n-placeholder="placeholderContact"
+              placeholder="@username or +972 50-000-0000"
+              class="w-full px-4 py-3 rounded-xl bg-brandBg border border-white/15 focus:border-brandPrimary focus:ring-2 focus:ring-brandPrimary/30 outline-none text-brandText placeholder:text-brandMuted/70 text-base transition-all"
+            />
+          </div>
+
+          <p id="modalFormError" class="hidden text-sm text-red-400 font-medium"></p>
+
+          <button
+            type="submit"
+            id="modalSubmitBtn"
+            class="w-full py-3.5 rounded-xl bg-brandPrimary hover:bg-brandPrimaryHover active:scale-[0.99] text-brandBg font-bold text-base shadow-lg shadow-brandPrimary/20 transition-all cursor-pointer"
+          >
+            <span data-i18n="ctaOrder">Order Service</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Modal Success State -->
+      <div id="modalFormSuccess" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-brandDeep border border-brandPrimary/50 flex items-center justify-center mx-auto text-brandPrimary">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3 data-i18n="successTitle" class="text-xl font-bold text-brandText">Request received!</h3>
+        <p data-i18n="successDesc" class="text-sm text-brandMuted">
+          We'll contact you shortly. Want to see how our Smart Bot works right now?
+        </p>
+        <div class="pt-2 flex flex-col gap-2.5">
+          <a
+            href="https://t.me/welcomedeskglobalbot?start=site_modal_success"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 rounded-xl bg-brandPrimary hover:bg-brandPrimaryHover text-brandBg font-bold text-sm transition-colors"
+            data-i18n="successBotBtn"
+          >Try Smart Bot in Telegram</a>
+          <button
+            type="button"
+            onclick="closeOrderModal()"
+            class="w-full py-2.5 rounded-xl bg-brandBg hover:bg-brandBg/80 text-brandMuted hover:text-brandText text-sm font-medium transition-colors cursor-pointer"
+            data-i18n="closeBtn"
+          >Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEGAL (PRIVACY / ACCESSIBILITY) ==================== -->
+  <div
+    id="legalModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legalModalTitle"
+  >
+    <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-brandSurface rounded-2xl p-6 sm:p-7 border border-brandDeep shadow-2xl">
+      <button
+        type="button"
+        onclick="closeLegalModal()"
+        aria-label="Close"
+        class="absolute top-4 end-4 w-9 h-9 rounded-lg bg-brandBg/70 hover:bg-brandBg text-brandMuted hover:text-brandText flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h3 id="legalModalTitle" class="text-xl font-bold text-brandText pe-8 mb-4"></h3>
+      <div id="legalModalBody" class="space-y-3 text-sm text-brandMuted leading-relaxed"></div>
+
+      <div class="mt-6 pt-4 border-t border-white/10 text-end">
+        <button
+          type="button"
+          onclick="closeLegalModal()"
+          class="px-5 py-2.5 rounded-xl bg-brandBg hover:bg-brandBg/80 text-brandText text-sm font-semibold transition-colors cursor-pointer"
+          data-i18n="closeBtn"
+        >Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Paste your backend endpoint URL here when ready.
+    // Example: "https://api.fairedge.digital/lead" or a Formspree URL.
+    // Leave empty ("") to run in smooth 400ms demo mode.
+    // =========================================================================
+    const LEAD_API_URL = "https://api.fairedge.digital/lead";
+
+    // =========================================================================
+    // TRANSLATIONS DICTIONARY (EN | HE | RU)
+    // =========================================================================
+    const TRANSLATIONS = {
+      en: {
+        dir: 'ltr',
+        pageTitle: 'FairEdge Digital — Smart Growth & Trust',
+        heroBadge: 'Telegram Ads & Smart Bot Automation',
+        heroTitle: 'Qualified Leads for Your Business via Telegram Ads & Smart Bot',
+        heroSubtitle: 'We drive targeted traffic from Telegram Ads into a Smart Bot that filters out non-target inquiries 24/7. You receive ready-to-talk clients with clear needs directly in your WhatsApp or Telegram.',
+        ctaOrder: 'Order Service',
+        ctaTestBot: 'Test the Bot',
+        trust1: 'All languages & regions',
+        trust2: 'Transparent system',
+        trust3: 'Launch in 3–5 days',
+
+        howLabel: 'The Mechanism',
+        howTitle: 'How the System Works',
+        howSubtitle: 'Three clear steps from ad impression to a qualified client in your messenger.',
+        step1Tag: 'Traffic',
+        step1Title: 'Targeted Telegram Ads',
+        step1Desc: 'Attracting your ideal audience in any region and language directly inside relevant channels—without overheated ad auctions.',
+        step2Tag: 'Qualification',
+        step2Title: 'Qualification via Smart Bot',
+        step2Desc: 'A Smart Bot engages every prospect immediately, asks the right questions, and filters out non-target inquiries automatically.',
+        step3Tag: 'Delivery',
+        step3Title: 'Ready Lead in WhatsApp or Telegram',
+        step3Desc: 'Qualified contacts with all their answers arrive in real time directly to your WhatsApp or Telegram.',
+
+        whyLabel: 'Smart Growth & Trust',
+        whyTitle: 'Why Businesses Choose FairEdge Digital',
+        why1Title: 'Lower Competition & Direct Reach',
+        why1Desc: 'Reach active, paying audiences in Telegram channels without competing in overcrowded social media feeds.',
+        why2Title: 'Zero Time Wasted on "Just Asking"',
+        why2Desc: 'The Smart Bot pre-qualifies leads 24/7 so your team only spends time on prospects who match your service and budget.',
+        why3Title: 'Transparent System',
+        why3Desc: 'Clear tracking at every step—from the initial ad click to the incoming lead notification in your WhatsApp or Telegram.',
+        why4Title: 'Global Reach',
+        why4Desc: 'Funnels built for any language and region—whether you serve a single city or multiple international markets.',
+
+        caseLabel: 'How It Looks in Practice',
+        caseTitle: 'Example: Renovation & Construction Funnel',
+        caseIntro: 'Instead of answering dozens of vague "How much does a renovation cost?" messages, the contractor gets a structured brief directly from the Smart Bot.',
+        caseBullet1: '<strong>Project type:</strong> Full apartment renovation, bathroom/kitchen, or cosmetic work.',
+        caseBullet2: '<strong>Location &amp; scale:</strong> City/area and approximate size of the property.',
+        caseBullet3: '<strong>Timeline &amp; budget:</strong> Planned start date, budget range, and verified contact.',
+        caseResult: "Result: A ready-to-call lead lands directly in the contractor's WhatsApp or Telegram.",
+
+        mockHeader: 'New Qualified Lead · Smart Bot',
+        mockBadge: 'WhatsApp / TG',
+        mockK1: 'Project type',
+        mockV1: 'Full Apartment Renovation',
+        mockK2: 'Location',
+        mockV2: 'Central District · 85 m²',
+        mockK3: 'Timeline',
+        mockV3: 'Within 30 days',
+        mockK4: 'Budget range',
+        mockV4: 'Confirmed',
+        mockK5: 'Delivered to',
+        mockV5: 'WhatsApp & Telegram',
+
+        bottomFormTitle: 'Ready to get qualified leads?',
+        bottomFormSubtitle: 'Leave your name and contact. We will review your niche and reply with a clear launch plan.',
+        modalTitle: 'Order Service',
+        modalSubtitle: 'Leave your name and preferred contact — we will reply promptly.',
+        labelName: 'Your Name',
+        placeholderName: 'e.g., Daniel',
+        labelContact: 'Contact (WhatsApp, Telegram, or Phone)',
+        placeholderContact: '@username or +972 50-000-0000',
+        sendingBtn: 'Sending...',
+        errorRequired: 'Please enter both your name and contact details.',
+        errorNetwork: 'Could not send right now. Please message us directly at @dogdane.',
+        successTitle: 'Request received!',
+        successDesc: "We'll contact you shortly. Want to see how our Smart Bot works right now?",
+        successBotBtn: 'Try Smart Bot in Telegram',
+        sendAnother: 'Send another request',
+        closeBtn: 'Close',
+
+        footerSub: 'Telegram Ads & Smart Bot Lead Generation · Worldwide',
+        footerPrivacy: 'Privacy Policy',
+        footerAccessibility: 'Accessibility Statement',
+
+        legalPrivacyTitle: 'Privacy Policy',
+        legalPrivacyBody: [
+          'FairEdge Digital respects your privacy and collects only the information you explicitly submit through our contact forms (your name and preferred contact detail).',
+          'We use this information solely to respond to your inquiry and prepare a marketing proposal for your business. We never sell or share your contact details with third parties.',
+          'To request deletion of your data at any time, contact us at fairedgemedia@gmail.com or via Telegram at @dogdane.'
+        ],
+        legalAccessTitle: 'Accessibility Statement',
+        legalAccessBody: [
+          'FairEdge Digital is committed to making this website accessible to people with disabilities in accordance with accessibility standards.',
+          'The site uses high-contrast dark surfaces, legible typography, semantic HTML landmarks, keyboard-accessible controls, and full RTL support for Hebrew.',
+          'If you encounter any accessibility issue or need assistance, please contact us directly at fairedgemedia@gmail.com or via Telegram @dogdane.'
+        ]
+      },
+
+      he: {
+        dir: 'rtl',
+        pageTitle: 'FairEdge Digital — צמיחה חכמה ואמון',
+        heroBadge: 'Telegram Ads ואוטומציה עם בוט חכם',
+        heroTitle: 'לידים מדויקים לעסק שלך דרך Telegram Ads ובוט חכם',
+        heroSubtitle: 'אנחנו מביאים תנועה ממוקדת מ-Telegram Ads אל בוט חכם שמסנן פניות לא רלוונטיות 24/7. אתם מקבלים לקוחות בשלים עם צורך ברור ישירות לוואטסאפ או לטלגרם.',
+        ctaOrder: 'הזמן שירות',
+        ctaTestBot: 'בדקו את הבוט',
+        trust1: 'כל השפות והאזורים',
+        trust2: 'מערכת שקופה',
+        trust3: 'השקה תוך 3–5 ימים',
+
+        howLabel: 'איך זה עובד',
+        howTitle: 'איך המערכת עובדת',
+        howSubtitle: 'שלושה שלבים ברורים מהצפייה במודעה ועד ללקוח מסונן במסנג׳ר שלכם.',
+        step1Tag: 'תנועה',
+        step1Title: 'פרסום ממוקד ב-Telegram Ads',
+        step1Desc: 'הגעה לקהל היעד המדויק שלכם בכל אזור ובכל שפה ישירות בתוך ערוצים רלוונטיים — בלי המכרזים הרוויים של פלטפורמות אחרות.',
+        step2Tag: 'סינון',
+        step2Title: 'סינון אוטומטי באמצעות בוט חכם',
+        step2Desc: 'הבוט החכם פונה מיד לכל מתעניין, שואל את השאלות הנכונות ומסנן פניות לא רלוונטיות באופן אוטומטי.',
+        step3Tag: 'קבלת ליד',
+        step3Title: 'ליד מוכן בוואטסאפ או בטלגרם',
+        step3Desc: 'לידים מסוננים עם כל התשובות מגיעים בזמן אמת ישירות לוואטסאפ או לטלגרם שלכם.',
+
+        whyLabel: 'Smart Growth & Trust',
+        whyTitle: 'למה עסקים בוחרים ב-FairEdge Digital',
+        why1Title: 'תחרות נמוכה וגישה ישירה לקהל משלם',
+        why1Desc: 'הגעה לקהל פעיל ומשלם בתוך ערוצי טלגרם, בלי להילחם על תשומת הלב בפידים עמוסים.',
+        why2Title: 'אפס זמן מבוזבז על "רק שאלה"',
+        why2Desc: 'הבוט החכם מסנן פניות 24/7 כך שהצוות שלכם מדבר רק עם לקוחות שמתאימים לשירות ולתקציב.',
+        why3Title: 'מערכת שקופה',
+        why3Desc: 'מעקב ברור בכל שלב — מהקליק על המודעה ועד להגעת הליד המוכן בוואטסאפ או בטלגרם.',
+        why4Title: 'פריסה גלובלית',
+        why4Desc: 'משפכים שנבנים לכל שפה ולכל אזור — בין אם אתם עובדים בעיר אחת או בשווקים בינלאומיים.',
+
+        caseLabel: 'איך זה נראה בפועל',
+        caseTitle: 'דוגמה: משפך לקבלן שיפוצים ובנייה',
+        caseIntro: 'במקום לענות לעשרות הודעות כלליות כמו "כמה עולה שיפוץ?", הקבלן מקבל מהבוט החכם תקציר מסודר ומוכן לשיחה.',
+        caseBullet1: '<strong>סוג הפרויקט:</strong> שיפוץ דירה מלא, אמבטיה/מטבח או עבודות צבע ותיקונים.',
+        caseBullet2: '<strong>מיקום והיקף:</strong> עיר/אזור וגודל משוער של הנכס.',
+        caseBullet3: '<strong>לו״ז ותקציב:</strong> מועד תחילה מתוכנן, טווח תקציב ואמצעי קשר מאומת.',
+        caseResult: 'התוצאה: ליד מסונן ומוכן לשיחה מגיע ישירות לוואטסאפ או לטלגרם של הקבלן.',
+
+        mockHeader: 'ליד מסונן חדש · בוט חכם',
+        mockBadge: 'וואטסאפ / טלגרם',
+        mockK1: 'סוג הפרויקט',
+        mockV1: 'שיפוץ דירה מלא',
+        mockK2: 'מיקום',
+        mockV2: 'אזור המרכז · 85 מ״ר',
+        mockK3: 'לוח זמנים',
+        mockV3: 'תוך 30 יום',
+        mockK4: 'טווח תקציב',
+        mockV4: 'מאושר',
+        mockK5: 'נשלח ישירות אל',
+        mockV5: 'WhatsApp & Telegram',
+
+        bottomFormTitle: 'מוכנים לקבל לידים איכותיים?',
+        bottomFormSubtitle: 'השאירו שם ואמצעי קשר. נבחן את התחום שלכם ונחזור אליכם עם תוכנית השקה ברורה.',
+        modalTitle: 'הזמן שירות',
+        modalSubtitle: 'השאירו שם ואמצעי קשר מועדף — נחזור אליכם בהקדם.',
+        labelName: 'השם שלך',
+        placeholderName: 'לדוגמה: דניאל',
+        labelContact: 'אמצעי קשר (וואטסאפ, טלגרם או טלפון)',
+        placeholderContact: '@username או 050-000-0000',
+        sendingBtn: 'שולח...',
+        errorRequired: 'נא למלא גם שם וגם פרטי יצירת קשר.',
+        errorNetwork: 'לא ניתן לשלוח כרגע. ניתן לפנות אלינו ישירות בטלגרם @dogdane.',
+        successTitle: 'הפנייה התקבלה!',
+        successDesc: 'ניצור איתך קשר בקרוב. רוצה לראות איך הבוט החכם עובד ממש עכשיו?',
+        successBotBtn: 'לנסות את הבוט החכם בטלגרם',
+        sendAnother: 'שליחת פנייה נוספת',
+        closeBtn: 'סגירה',
+
+        footerSub: 'Telegram Ads והפקת לידים עם בוט חכם · לכל השפות והאזורים',
+        footerPrivacy: 'מדיניות פרטיות',
+        footerAccessibility: 'הצהרת נגישות',
+
+        legalPrivacyTitle: 'מדיניות פרטיות',
+        legalPrivacyBody: [
+          'FairEdge Digital מכבדת את פרטיותך ואוספת אך ורק את הפרטים שהזנת ביוזמתך בטפסי יצירת הקשר באתר (שם ואמצעי קשר).',
+          'המידע משמש אותנו בלבד לצורך חזרה לפנייתך והכנת הצעת עבודה מותאמת. איננו מוכרים או מעבירים פרטי לקוחות לצד שלישי.',
+          'לבקשת מחיקת נתונים בכל עת ניתן לפנות למייל fairedgemedia@gmail.com או לטלגרם @dogdane.'
+        ],
+        legalAccessTitle: 'הצהרת נגישות',
+        legalAccessBody: [
+          'ב-FairEdge Digital אנו פועלים כדי להנגיש את האתר לאנשים עם מוגבלויות בהתאם לתקן הנגישות הישראלי.',
+          'האתר בנוי עם ניגודיות צבעים גבוהה, טיפוגרפיה קריאה, תגיות סמנטיות, תמיכה בניווט מקלדת ותמיכה מלאה בכיוון RTL לעברית.',
+          'במידה שנתקלתם בבעיית נגישות או זקוקים לסיוע, אנא פנו אלינו ישירות בכתובת fairedgemedia@gmail.com או בטלגרם @dogdane.'
+        ]
+      },
+
+      ru: {
+        dir: 'ltr',
+        pageTitle: 'FairEdge Digital — Smart Growth & Trust',
+        heroBadge: 'Telegram Ads и автоматизация через умного бота',
+        heroTitle: 'Целевые заявки для вашего бизнеса через Telegram Ads и умного бота',
+        heroSubtitle: 'Приводим целевой трафик из Telegram Ads в умного бота, который автоматически отсеивает нецелевые обращения 24/7. Готовые клиенты с понятной задачей приходят напрямую в ваш WhatsApp или Telegram.',
+        ctaOrder: 'Заказать услугу',
+        ctaTestBot: 'Протестировать бота',
+        trust1: 'Все языки и регионы',
+        trust2: 'Прозрачная система',
+        trust3: 'Запуск за 3–5 дней',
+
+        howLabel: 'Механика',
+        howTitle: 'Как работает система',
+        howSubtitle: 'Три понятных шага от показа рекламы до целевого клиента в вашем мессенджере.',
+        step1Tag: 'Трафик',
+        step1Title: 'Таргетированная реклама в Telegram Ads',
+        step1Desc: 'Привлекаем вашу целевую аудиторию в любом регионе и на любом языке прямо в релевантных каналах — без перегретых рекламных аукционов.',
+        step2Tag: 'Квалификация',
+        step2Title: 'Отбор через умного бота',
+        step2Desc: 'Умный бот мгновенно вступает в диалог, задаёт правильные вопросы и автоматически отсеивает нецелевые обращения.',
+        step3Tag: 'Передача',
+        step3Title: 'Готовый лид в WhatsApp или Telegram',
+        step3Desc: 'Квалифицированные контакты со всеми ответами приходят в реальном времени прямо в ваш WhatsApp или Telegram.',
+
+        whyLabel: 'Smart Growth & Trust',
+        whyTitle: 'Почему бизнес выбирает FairEdge Digital',
+        why1Title: 'Ниже конкуренция и прямой доступ к аудитории',
+        why1Desc: 'Прямой выход на платёжеспособную аудиторию в каналах Telegram без борьбы за внимание в перегруженных лентах соцсетей.',
+        why2Title: 'Ноль потерянного времени на «просто спросить»',
+        why2Desc: 'Умный бот квалифицирует обращения 24/7, чтобы вы общались только с клиентами, которым реально подходит ваша услуга.',
+        why3Title: 'Прозрачная система',
+        why3Desc: 'Понятное отслеживание на каждом этапе — от клика по объявлению до входящей заявки в вашем мессенджере.',
+        why4Title: 'Работаем по всему миру',
+        why4Desc: 'Строим воронки под любые языки и регионы — от локального городского бизнеса до международных рынков.',
+
+        caseLabel: 'Как это выглядит на практике',
+        caseTitle: 'Пример: воронка для ремонта и строительства',
+        caseIntro: 'Вместо десятков пустых сообщений «сколько стоит ремонт?» подрядчик получает от умного бота структурированную заявку, готовую к звонку.',
+        caseBullet1: '<strong>Тип проекта:</strong> капитальный ремонт квартиры, санузел/кухня или косметические работы.',
+        caseBullet2: '<strong>Локация и масштаб:</strong> город/район и ориентировочная площадь объекта.',
+        caseBullet3: '<strong>Сроки и бюджет:</strong> когда нужно приступить, диапазон бюджета и проверенный контакт.',
+        caseResult: 'Результат: готовый к диалогу лид мгновенно приходит в WhatsApp или Telegram подрядчика.',
+
+        mockHeader: 'Новый целевой лид · Умный бот',
+        mockBadge: 'WhatsApp / TG',
+        mockK1: 'Тип проекта',
+        mockV1: 'Капитальный ремонт квартиры',
+        mockK2: 'Локация',
+        mockV2: 'Центральный район · 85 м²',
+        mockK3: 'Сроки',
+        mockV3: 'В течение 30 дней',
+        mockK4: 'Бюджет',
+        mockV4: 'Подтверждён',
+        mockK5: 'Доставлено в',
+        mockV5: 'WhatsApp и Telegram',
+
+        bottomFormTitle: 'Готовы получать целевые заявки?',
+        bottomFormSubtitle: 'Оставьте имя и удобный контакт. Мы разберём вашу нишу и вернёмся с понятным планом запуска.',
+        modalTitle: 'Заказать услугу',
+        modalSubtitle: 'Оставьте имя и удобный контакт — мы оперативно свяжемся с вами.',
+        labelName: 'Ваше имя',
+        placeholderName: 'Например, Даниэль',
+        labelContact: 'Контакт (WhatsApp, Telegram или телефон)',
+        placeholderContact: '@username или +972 50-000-0000',
+        sendingBtn: 'Отправка...',
+        errorRequired: 'Пожалуйста, укажите имя и контакт для связи.',
+        errorNetwork: 'Не удалось отправить форму. Напишите нам напрямую в Telegram @dogdane.',
+        successTitle: 'Заявка принята!',
+        successDesc: 'Мы свяжемся с вами в ближайшее время. Хотите прямо сейчас посмотреть, как работает наш умный бот?',
+        successBotBtn: 'Протестировать умного бота',
+        sendAnother: 'Отправить ещё одну заявку',
+        closeBtn: 'Закрыть',
+
+        footerSub: 'Telegram Ads и лидогенерация через умного бота · Все языки и регионы',
+        footerPrivacy: 'Политика конфиденциальности',
+        footerAccessibility: 'Декларация о доступности',
+
+        legalPrivacyTitle: 'Политика конфиденциальности',
+        legalPrivacyBody: [
+          'FairEdge Digital уважает вашу конфиденциальность и собирает только те данные, которые вы добровольно отправляете через формы на сайте (имя и контакт для связи).',
+          'Эти данные используются исключительно для ответа на вашу заявку и подготовки предложения для вашего бизнеса. Мы не передаём и не продаём контакты третьим лицам.',
+          'Для удаления ваших данных в любой момент напишите на fairedgemedia@gmail.com или в Telegram @dogdane.'
+        ],
+        legalAccessTitle: 'Декларация о доступности (הצהרת נגישות)',
+        legalAccessBody: [
+          'FairEdge Digital стремится обеспечить доступность сайта для людей с ограниченными возможностями в соответствии со стандартами доступности.',
+          'На сайте используется высококонтрастная цветовая схема, читаемая типографика, семантическая разметка, управление с клавиатуры и полноценный режим RTL для иврита.',
+          'Если вы столкнулись с трудностями при использовании сайта, пожалуйста, свяжитесь с нами по почте fairedgemedia@gmail.com или в Telegram @dogdane.'
+        ]
+      }
+    };
+
+    let currentLang = 'en';
+
+    /**
+     * Switches active language (en | he | ru), updates document direction (RTL/LTR),
+     * translates all text nodes & placeholders, and updates bot deep links.
+     */
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) lang = 'en';
+      currentLang = lang;
+      const t = TRANSLATIONS[lang];
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+
+      // Apply Hebrew-first font stack when in Hebrew mode
+      if (lang === 'he') {
+        document.body.classList.remove('font-sans');
+        document.body.classList.add('font-hebrew');
+      } else {
+        document.body.classList.remove('font-hebrew');
+        document.body.classList.add('font-sans');
+      }
+
+      // Highlight active language button
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang-btn') === lang;
+        if (isActive) {
+          btn.className = 'px-2 sm:px-2.5 py-1 text-xs font-bold rounded-md bg-brandPrimary text-brandBg transition-colors cursor-pointer';
+        } else {
+          btn.className = 'px-2 sm:px-2.5 py-1 text-xs font-semibold rounded-md text-brandMuted hover:text-brandText transition-colors cursor-pointer';
+        }
+      });
+
+      // Translate text elements
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      // Translate input placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) {
+          el.setAttribute('placeholder', t[key]);
+        }
+      });
+
+      // Update Telegram bot deep link with current language context
+      const heroBotLink = document.getElementById('heroBotLink');
+      if (heroBotLink) {
+        heroBotLink.href = `https://t.me/welcomedeskglobalbot?start=site_hero_${lang}`;
+      }
+
+      try {
+        localStorage.setItem('fairedge_lang', lang);
+      } catch (e) {
+        // Ignore storage restrictions in in-app browsers
+      }
+    }
+
+    // =========================================================================
+    // MODAL CONTROLS (ORDER FORM & LEGAL MODALS)
+    // =========================================================================
+    function openOrderModal() {
+      const modal = document.getElementById('orderModal');
+      document.getElementById('modalFormWrapper').classList.remove('hidden');
+      document.getElementById('modalFormSuccess').classList.add('hidden');
+      document.getElementById('modalFormError').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {
+        const nameInput = document.getElementById('modalName');
+        if (nameInput) nameInput.focus();
+      }, 100);
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('orderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openLegalModal(type) {
+      const t = TRANSLATIONS[currentLang];
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+
+      const title = type === 'privacy' ? t.legalPrivacyTitle : t.legalAccessTitle;
+      const paragraphs = type === 'privacy' ? t.legalPrivacyBody : t.legalAccessBody;
+
+      titleEl.textContent = title;
+      bodyEl.innerHTML = paragraphs.map((p) => `<p>${p}</p>`).join('');
+
+      const modal = document.getElementById('legalModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modals on backdrop click or ESC key
+    document.getElementById('orderModal').addEventListener('click', (e) => {
+      if (e.target.id === 'orderModal') closeOrderModal();
+    });
+    document.getElementById('legalModal').addEventListener('click', (e) => {
+      if (e.target.id === 'legalModal') closeLegalModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeOrderModal();
+        closeLegalModal();
+      }
+    });
+
+    // =========================================================================
+    // FORM SUBMISSION HANDLER (HERO MODAL & EMBEDDED BOTTOM FORM)
+    // =========================================================================
+    async function submitLeadForm({ formEl, nameEl, contactEl, honeypotEl, errorEl, submitBtn, source_block, onSuccess }) {
+      const t = TRANSLATIONS[currentLang];
+      errorEl.classList.add('hidden');
+
+      // Honeypot check: silently succeed if filled by a spam bot
+      if (honeypotEl && honeypotEl.value.trim() !== '') {
+        onSuccess();
+        return;
+      }
+
+      const name = nameEl.value.trim();
+      const contact = contactEl.value.trim();
+
+      if (!name || !contact) {
+        errorEl.textContent = t.errorRequired;
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      const originalHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+      submitBtn.textContent = t.sendingBtn;
+
+      const payload = {
+        name,
+        contact,
+        lang: currentLang,
+        source_block
+      };
+
+      try {
+        if (LEAD_API_URL && LEAD_API_URL.trim() !== '') {
+          // Live mode: POST JSON to configured endpoint
+          const response = await fetch(LEAD_API_URL.trim(), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+        } else {
+          // Demo mode: smooth 400ms simulated submission
+          await new Promise((resolve) => setTimeout(resolve, 400));
+          console.info('[FairEdge Demo Mode] Lead payload:', payload);
+        }
+
+        formEl.reset();
+        onSuccess();
+      } catch (err) {
+        console.error('Lead submission error:', err);
+        errorEl.textContent = t.errorNetwork;
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+        submitBtn.innerHTML = originalHtml;
+      }
+    }
+
+    // Bind Hero Modal Form
+    document.getElementById('heroOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitLeadForm({
+        formEl: e.target,
+        nameEl: document.getElementById('modalName'),
+        contactEl: document.getElementById('modalContact'),
+        honeypotEl: document.getElementById('modalWebsite'),
+        errorEl: document.getElementById('modalFormError'),
+        submitBtn: document.getElementById('modalSubmitBtn'),
+        source_block: 'hero_modal',
+        onSuccess: () => {
+          document.getElementById('modalFormWrapper').classList.add('hidden');
+          document.getElementById('modalFormSuccess').classList.remove('hidden');
+        }
+      });
+    });
+
+    // Bind Embedded Bottom Form
+    document.getElementById('bottomOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitLeadForm({
+        formEl: e.target,
+        nameEl: document.getElementById('bottomName'),
+        contactEl: document.getElementById('bottomContact'),
+        honeypotEl: document.getElementById('bottomWebsite'),
+        errorEl: document.getElementById('bottomFormError'),
+        submitBtn: document.getElementById('bottomSubmitBtn'),
+        source_block: 'bottom_form',
+        onSuccess: () => {
+          document.getElementById('bottomOrderForm').classList.add('hidden');
+          document.getElementById('bottomFormSuccess').classList.remove('hidden');
+        }
+      });
+    });
+
+    function resetInlineForm() {
+      document.getElementById('bottomFormSuccess').classList.add('hidden');
+      document.getElementById('bottomOrderForm').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // INITIALIZATION (URL ?lang=en|he|ru -> saved preference -> default EN)
+    // =========================================================================
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+      let savedLang = null;
+      try {
+        savedLang = localStorage.getItem('fairedge_lang');
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      const initialLang = (urlLang && TRANSLATIONS[urlLang])
+        ? urlLang
+        : (savedLang && TRANSLATIONS[savedLang])
+          ? savedLang
+          : 'en';
+      setLanguage(initialLang);
+    })();
+  </script>
+</body>
+</html>
