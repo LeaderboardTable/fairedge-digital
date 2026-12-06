@@ -45,7 +45,6 @@
     "sameAs": [
       "https://t.me/dogdane",
       "https://t.me/welcomedeskagent",
-      "https://t.me/welcomedeskglobalbot",
       "https://wa.me/972547641587"
     ]
   }
@@ -194,7 +193,7 @@
 
           <a
             id="heroBotLink"
-            href="https://t.me/welcomedeskglobalbot?start=site_en_hero"
+            href="https://t.me/welcomedeskagent?start=site_en_hero"
             target="_blank"
             rel="noopener noreferrer"
             class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-brandSurface/70 hover:bg-brandSurface border border-brandDeep hover:border-brandPrimary/60 text-brandText font-semibold text-base transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brandPrimary"
@@ -503,7 +502,7 @@
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 id="bottomSuccessBotLink"
-                href="https://t.me/welcomedeskglobalbot?start=site_en_bottom"
+                href="https://t.me/welcomedeskagent?start=site_en_bottom"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brandPrimary hover:bg-brandPrimaryHover text-brandBg font-bold text-sm transition-colors"
@@ -690,7 +689,7 @@
         <div class="pt-2 flex flex-col gap-2.5">
           <a
             id="modalSuccessBotLink"
-            href="https://t.me/welcomedeskglobalbot?start=site_en_modal"
+            href="https://t.me/welcomedeskagent?start=site_en_modal"
             target="_blank"
             rel="noopener noreferrer"
             class="w-full py-3 rounded-xl bg-brandPrimary hover:bg-brandPrimaryHover text-brandBg font-bold text-sm transition-colors"
@@ -756,7 +755,7 @@
       en: {
         dir: 'ltr',
         pageTitle: 'FairEdge Digital — Smart Growth & Trust',
-        botBaseUrl: 'https://t.me/welcomedeskglobalbot',
+        botBaseUrl: 'https://t.me/welcomedeskagent',
 
         heroBadge: 'Smart Growth & Trust · Telegram Marketing',
         heroTitle: 'Live Leads for Your Business from Telegram — Launch in 24–48 Hours',
@@ -958,7 +957,7 @@
       ru: {
         dir: 'ltr',
         pageTitle: 'FairEdge Digital — Smart Growth & Trust',
-        botBaseUrl: 'https://t.me/welcomedeskglobalbot',
+        botBaseUrl: 'https://t.me/welcomedeskagent',
 
         heroBadge: 'Smart Growth & Trust · Telegram-маркетинг',
         heroTitle: 'Живые заявки для вашего бизнеса из Telegram — запуск за 24–48 часов',
@@ -1107,7 +1106,7 @@
         }
       });
 
-      // Route Smart Bot deep links by language (welcomedeskagent for HE, welcomedeskglobalbot for EN/RU)
+      // Route all Smart Bot deep links to @welcomedeskagent with language & block tags
       const heroBotLink = document.getElementById('heroBotLink');
       const modalSuccessBotLink = document.getElementById('modalSuccessBotLink');
       const bottomSuccessBotLink = document.getElementById('bottomSuccessBotLink');
