@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -10,108 +10,118 @@
 </head>
 <body>
   <header class="app-header">
-    <div class="brand-lockup">
-      <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="feGrad" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#064E3B"/>
-            <stop offset="100%" stop-color="#10B981"/>
-          </linearGradient>
-        </defs>
-        <path d="M12 22L32 10V20L20 27V35L30 29V38L20 44V56L12 51V22Z" fill="#064E3B"/>
-        <path d="M34 10H54V30L47 24L32 39L24 32L39 17L34 10Z" fill="url(#feGrad)"/>
-        <path d="M22 44L32 53L52 34V43L32 61L22 52V44Z" fill="#10B981" fill-opacity="0.85"/>
-      </svg>
-      <div class="brand-title">
-        <span class="brand-name">FairEdge</span>
-        <span class="brand-sub">DIGITAL</span>
+    <div class="header-top">
+      <div class="brand-lockup">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="feGrad" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#064E3B"/>
+              <stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 22L32 10V20L20 27V35L30 29V38L20 44V56L12 51V22Z" fill="#064E3B"/>
+          <path d="M34 10H54V30L47 24L32 39L24 32L39 17L34 10Z" fill="url(#feGrad)"/>
+          <path d="M22 44L32 53L52 34V43L32 61L22 52V44Z" fill="#10B981" fill-opacity="0.85"/>
+        </svg>
+        <div class="brand-title">
+          <span class="brand-name">FairEdge</span>
+          <span class="brand-sub">DIGITAL</span>
+        </div>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="he">עב</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
-    <div id="ton-connect-btn"></div>
+
+    <div class="header-wallet">
+      <div id="ton-connect-btn"></div>
+    </div>
   </header>
 
   <section class="balance-card">
-    <div class="company-badge" id="company-name">Загрузка...</div>
-    <div class="balance-label">Доступный рекламный бюджет</div>
+    <div class="company-badge" id="company-name">...</div>
+    <div class="balance-label" data-i18n="avail_budget">Available Ad Budget</div>
     <div class="balance-value" id="balance-ils">0.00 ₪</div>
     <div class="balance-actions">
-      <button class="btn btn-primary" id="open-topup-btn">+ Пополнить бюджет</button>
-      <button class="btn btn-secondary" id="refresh-btn" title="Обновить">↻</button>
+      <button class="btn btn-primary" id="open-topup-btn" data-i18n="topup_btn">+ Top Up Budget</button>
+      <button class="btn btn-secondary" id="refresh-btn" title="Refresh">↻</button>
     </div>
   </section>
 
   <section class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label">Новые лиды</div>
+      <div class="kpi-label" data-i18n="kpi_new">New Leads</div>
       <div class="kpi-num accent" id="kpi-new">0</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">В работе</div>
+      <div class="kpi-label" data-i18n="kpi_progress">In Progress</div>
       <div class="kpi-num" id="kpi-progress">0</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Всего заявок</div>
+      <div class="kpi-label" data-i18n="kpi_total">Total Leads</div>
       <div class="kpi-num" id="kpi-total">0</div>
     </div>
   </section>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="overview">Кампании</button>
-    <button class="tab-btn" data-tab="leads">Лиды</button>
-    <button class="tab-btn" data-tab="finance">Финансы</button>
+    <button class="tab-btn active" data-tab="overview" data-i18n="tab_overview">Campaigns</button>
+    <button class="tab-btn" data-tab="leads" data-i18n="tab_leads">Leads</button>
+    <button class="tab-btn" data-tab="finance" data-i18n="tab_finance">Finance</button>
   </nav>
 
   <main>
     <section id="tab-overview" class="tab-panel active">
-      <div class="section-title">Активные кампании</div>
+      <div class="section-title" data-i18n="sec_campaigns">Active Campaigns</div>
       <div id="campaigns-list"></div>
-      <div class="section-title">Динамика за 14 дней</div>
+      <div class="section-title" data-i18n="sec_stats">14-Day Performance</div>
       <div id="stats-list"></div>
     </section>
 
     <section id="tab-leads" class="tab-panel">
       <div style="margin-bottom: 12px;">
         <select id="lead-status-filter">
-          <option value="">Все статусы</option>
-          <option value="new">Новые</option>
-          <option value="in_progress">В работе</option>
-          <option value="qualified">Квалифицированы</option>
-          <option value="won">Сделка закрыта</option>
-          <option value="lost">Отказ</option>
+          <option value="" data-i18n="filter_all">All Statuses</option>
+          <option value="new" data-i18n="status_new">New</option>
+          <option value="in_progress" data-i18n="status_in_progress">In Progress</option>
+          <option value="qualified" data-i18n="status_qualified">Qualified</option>
+          <option value="won" data-i18n="status_won">Deal Won</option>
+          <option value="lost" data-i18n="status_lost">Lost</option>
         </select>
       </div>
       <div id="leads-list"></div>
     </section>
 
     <section id="tab-finance" class="tab-panel">
-      <div class="section-title">История пополнений и квитанции</div>
+      <div class="section-title" data-i18n="sec_finance">Top-Ups & Invoices</div>
       <div id="transactions-list"></div>
     </section>
   </main>
 
-  <!-- Модальное окно пополнения -->
   <div class="modal-backdrop" id="topup-modal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3>Пополнение рекламного бюджета</h3>
+        <h3 data-i18n="modal_title">Top Up Ad Budget</h3>
         <button class="btn btn-secondary" id="close-topup-btn" style="padding: 6px 12px;">✕</button>
       </div>
 
-      <label class="card-sub" style="display:block; margin-bottom:6px;">Сумма пополнения (₪ ILS)</label>
+      <label class="card-sub" style="display:block; margin-bottom:6px;" data-i18n="modal_amount_label">Amount (₪ ILS)</label>
       <input type="number" id="topup-amount-input" value="1000" min="50" step="50" />
 
       <div class="presets">
         <button type="button" class="preset-btn" data-amount="500">500 ₪</button>
-        <button type="button" class="preset-btn selected" data-amount="1000">1 000 ₪</button>
-        <button type="button" class="preset-btn" data-amount="2500">2 500 ₪</button>
+        <button type="button" class="preset-btn selected" data-amount="1000">1,000 ₪</button>
+        <button type="button" class="preset-btn" data-amount="2500">2,500 ₪</button>
       </div>
 
-      <button class="btn btn-primary btn-full" id="pay-ton-btn" style="margin-bottom: 10px;">
-        💎 Оплатить через TON Connect
+      <button class="btn btn-primary btn-full" id="pay-ton-btn" style="margin-bottom: 10px;" data-i18n="pay_ton">
+        💎 Pay via TON Connect
       </button>
 
-      <button class="btn btn-secondary btn-full" id="pay-assist-btn">
-        💳 Оплата картой / переводом (счёт Morning)
+      <button class="btn btn-secondary btn-full" id="pay-assist-btn" data-i18n="pay_assist">
+        💳 Card / Bank Transfer (Morning Invoice)
       </button>
     </div>
   </div>
