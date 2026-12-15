@@ -28,28 +28,41 @@ body {
   background-size: 28px 28px;
   color: var(--text-primary);
   min-height: 100vh;
-  padding: 16px 16px 88px;
+  padding: 14px 16px 88px;
   line-height: 1.45;
 }
 
 .app-header {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.header-top {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 10px;
+}
+
+.header-wallet {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .brand-lockup {
   display: flex;
   align-items: center;
   gap: 10px;
+  direction: ltr;
 }
 
 .brand-title {
   display: flex;
   flex-direction: column;
   line-height: 1.05;
+  text-align: left;
 }
 
 .brand-name {
@@ -65,6 +78,33 @@ body {
   letter-spacing: 0.28em;
   color: var(--emerald-main);
   margin-top: 2px;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+  direction: ltr;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: var(--emerald-dark);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45);
 }
 
 .balance-card {
@@ -98,6 +138,8 @@ body {
   letter-spacing: -0.02em;
   margin: 4px 0 16px;
   color: var(--text-primary);
+  direction: ltr;
+  text-align: start;
 }
 
 .balance-actions {
@@ -206,11 +248,11 @@ body {
 }
 
 .section-title {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   margin: 14px 0 10px;
 }
 
@@ -282,6 +324,81 @@ body {
   border-radius: 999px;
 }
 
+/* Управление темпом открутки рекламы */
+.pacing-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pacing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.pacing-label {
+  color: var(--text-secondary);
+}
+
+.pacing-current {
+  font-weight: 700;
+  color: var(--emerald-main);
+}
+
+.pacing-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pace-step-btn {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pace-step-btn.boost {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--emerald-main);
+}
+
+.pace-step-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.pacing-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.pace-pill {
+  background: rgba(17, 24, 39, 0.7);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pace-pill.active {
+  background: var(--emerald-dark);
+  border-color: var(--emerald-main);
+  color: var(--text-primary);
+}
+
 .lead-controls {
   display: flex;
   gap: 8px;
@@ -315,7 +432,6 @@ select:focus, input:focus, textarea:focus {
   color: var(--text-secondary);
 }
 
-/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
