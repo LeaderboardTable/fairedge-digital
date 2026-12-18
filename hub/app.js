@@ -33,6 +33,7 @@ const I18N = {
     status_paused: "מושהה",
     status_pending: "ממתין לתשלום",
     status_completed: "זוכה",
+    status_failed: "נכשל",
     pacing_title: "קצב חשיפות ופרסום",
     pace_paused: "⏸ מושהה",
     pace_slow: "🐢 מואט (-30%)",
@@ -42,14 +43,20 @@ const I18N = {
     pace_faster: "הגבר קצב",
     toast_pace_updated: "קצב הפרסום עודכן והועבר למנהל",
     modal_title: "טעינת תקציב פרסום",
+    modal_upgrade_title: "שדרוג חבילה",
+    modal_renew_title: "חידוש חבילה חודשית",
     modal_amount_label: "סכום לטעינה (₪ ILS)",
     pay_ton: "💎 תשלום דרך TON Connect",
-    pay_assist: "💳 אשראי / העברה בנקאית (חשבונית Morning)",
+    pay_morning_title: "תשלום מאובטח דרך Morning / Grow (כולל קבלה):",
+    pay_card: "💳 כרטיס אשראי",
+    pay_assist: "💬 עזרה בתשלום / העברה בנקאית",
     empty_campaigns: "אין קמפיינים פעילים כרגע",
     empty_stats: "הסטטיסטיקה היומית תופיע לאחר תחילת הקמפיין",
     empty_finance: "אין תנועות כספיות עדיין",
     empty_leads: "אין לידים בסינון שנבחר",
     spent_label: "הוצאה",
+    burn_label: "קצב משוער",
+    per_day: "₪/יום",
     code_label: "קוד",
     no_name: "ללא שם",
     no_phone: "לא צוין טלפון",
@@ -62,6 +69,36 @@ const I18N = {
     tx_sent: "התשלום נשלח! היתרה תתעדכן תוך ~15 שניות",
     tx_cancelled: "התשלום בוטל",
     no_access: "אין הרשאת גישה",
+    monthly_limit_label: "מגבלת תקציב חודשית",
+    renew_btn: "🔄 חידוש חודש",
+    upgrade_btn: (name, price) => `⬆️ שדרוג ל-${name} (+${price} ₪)`,
+    cycle_left: (days, end) => `נותרו ${days} ימים (עד ${end})`,
+    cycle_expired: "התקופה החודשית הסתיימה — מומלץ לחדש",
+    btn_new_campaign: "+ קמפיין חדש",
+    new_camp_label: "שם הקמפיין החדש",
+    btn_create: "צור קמפיין",
+    btn_cancel: "ביטול",
+    camp_created: "הקמפיין נוצר בהצלחה!",
+    camp_deleted: "הקמפיין הוסר",
+    confirm_delete_camp: "למחוק את הקמפיין הזה?",
+    reg_title: "פתיחת חשבון FairEdge Hub",
+    reg_sub: "מלאו פרטים קצרים, בחרו חבילה והפעילו את הקמפיין הראשון תוך דקה.",
+    reg_name_label: "שם מלא",
+    reg_company_label: "שם העסק / החברה",
+    reg_phone_label: "טלפון / וואטסאפ",
+    reg_campaign_label: "שם הקמפיין הראשון",
+    reg_plan_label: "בחירת חבילת ניהול",
+    plan_basic_desc: "לתקציב פרסום עד 2,500 ₪ בחודש",
+    plan_growth_desc: "לתקציב פרסום 2,500 – 6,000 ₪ בחודש",
+    plan_scale_desc: "לתקציב פרסום עד 12,000 ₪ בחודש",
+    reg_submit: "🚀 יצירת חשבון והפעלת קמפיין",
+    reg_fill_all: "נא למלא שם, שם עסק ומספר טלפון תקין",
+    reg_success: "החשבון נוצר בהצלחה! ברוכים הבאים",
+    limit_reached_msg: (plan, limit) => `הגעת לתקרת התקציב של חבילת ${plan} (${limit} ₪/חודש). כדי להוסיף תקציב יש לשדרג חבילה.`,
+    payment_success_toast: "✅ התשלום התקבל! היתרה והחבילה יתעדכנו תוך רגעים",
+    payment_fail_toast: "התשלום לא הושלם",
+    fixed_upgrade_summary: (name, price) => `שדרוג מיידי לחבילת <b>${name}</b> — לתשלום: <b>${price} ₪</b>`,
+    fixed_renew_summary: (name, price) => `חידוש ניהול ל-30 יום (חבילת <b>${name}</b>) — לתשלום: <b>${price} ₪</b>`,
     stats_line: (imp, clk, leads) => `חשיפות: ${imp} · קליקים: ${clk} · לידים: ${leads}`,
   },
   ru: {
@@ -85,7 +122,8 @@ const I18N = {
     status_active: "Активна",
     status_paused: "Пауза",
     status_pending: "Ожидает оплаты",
-    status_completed: "Зачислено",
+    status_completed: "Оплачено",
+    status_failed: "Ошибка",
     pacing_title: "Темп открутки рекламы",
     pace_paused: "⏸ Пауза",
     pace_slow: "🐢 Сниженный (-30%)",
@@ -95,14 +133,20 @@ const I18N = {
     pace_faster: "Увеличить темп",
     toast_pace_updated: "Темп открутки обновлён, менеджер уведомлён",
     modal_title: "Пополнение рекламного бюджета",
+    modal_upgrade_title: "Апгрейд тарифа",
+    modal_renew_title: "Продление тарифа на 30 дней",
     modal_amount_label: "Сумма пополнения (₪ ILS)",
     pay_ton: "💎 Оплатить через TON Connect",
-    pay_assist: "💳 Картой / переводом (счёт Morning)",
+    pay_morning_title: "Оплата через Morning / Grow (с квитанцией):",
+    pay_card: "💳 Карта",
+    pay_assist: "💬 Помощь с оплатой / банковский перевод",
     empty_campaigns: "Активных кампаний пока нет",
     empty_stats: "Статистика по дням появится после запуска трафика",
     empty_finance: "Финансовых операций пока нет",
     empty_leads: "Заявок по выбранному фильтру нет",
     spent_label: "Расход",
+    burn_label: "Авто-темп",
+    per_day: "₪/день",
     code_label: "Код",
     no_name: "Без имени",
     no_phone: "Телефон не указан",
@@ -115,6 +159,36 @@ const I18N = {
     tx_sent: "Перевод отправлен! Баланс зачислится через ~15 сек",
     tx_cancelled: "Платёж отменён",
     no_access: "Нет доступа",
+    monthly_limit_label: "Месячный лимит бюджета",
+    renew_btn: "🔄 Продлить месяц",
+    upgrade_btn: (name, price) => `⬆️ Перейти на ${name} (+${price} ₪)`,
+    cycle_left: (days, end) => `Осталось ${days} дн. (до ${end})`,
+    cycle_expired: "Период завершён — продлите подписку",
+    btn_new_campaign: "+ Кампания",
+    new_camp_label: "Название новой кампании",
+    btn_create: "Создать",
+    btn_cancel: "Отмена",
+    camp_created: "Кампания создана!",
+    camp_deleted: "Кампания удалена",
+    confirm_delete_camp: "Удалить эту кампанию?",
+    reg_title: "Регистрация в FairEdge Hub",
+    reg_sub: "Заполните данные компании, выберите тариф и запустите первую кампанию.",
+    reg_name_label: "Ваше имя",
+    reg_company_label: "Название компании / проекта",
+    reg_phone_label: "Телефон / WhatsApp",
+    reg_campaign_label: "Название первой кампании",
+    reg_plan_label: "Выберите тариф",
+    plan_basic_desc: "Рекламный бюджет до 2 500 ₪/мес",
+    plan_growth_desc: "Рекламный бюджет 2 500 – 6 000 ₪/мес",
+    plan_scale_desc: "Рекламный бюджет до 12 000 ₪/мес",
+    reg_submit: "🚀 Создать кабинет и запустить кампанию",
+    reg_fill_all: "Заполните имя, название компании и телефон",
+    reg_success: "Кабинет создан! Добро пожаловать",
+    limit_reached_msg: (plan, limit) => `Достигнут лимит бюджета тарифа ${plan} (${limit} ₪/мес). Чтобы пополнить дальше, перейдите на следующий тариф.`,
+    payment_success_toast: "✅ Оплата прошла! Баланс и тариф обновятся в течение минуты",
+    payment_fail_toast: "Оплата не завершена",
+    fixed_upgrade_summary: (name, price) => `Переход на тариф <b>${name}</b> — к оплате: <b>${price} ₪</b>`,
+    fixed_renew_summary: (name, price) => `Продление на 30 дней (тариф <b>${name}</b>) — к оплате: <b>${price} ₪</b>`,
     stats_line: (imp, clk, leads) => `Показы: ${imp} · Клики: ${clk} · Лиды: ${leads}`,
   },
   en: {
@@ -139,6 +213,7 @@ const I18N = {
     status_paused: "Paused",
     status_pending: "Pending",
     status_completed: "Completed",
+    status_failed: "Failed",
     pacing_title: "Ad Spend Pace",
     pace_paused: "⏸ Paused",
     pace_slow: "🐢 Reduced (-30%)",
@@ -148,19 +223,25 @@ const I18N = {
     pace_faster: "Increase Pace",
     toast_pace_updated: "Ad pace updated & manager notified",
     modal_title: "Top Up Ad Budget",
+    modal_upgrade_title: "Upgrade Plan",
+    modal_renew_title: "Renew Monthly Plan",
     modal_amount_label: "Top-up amount (₪ ILS)",
     pay_ton: "💎 Pay via TON Connect",
-    pay_assist: "💳 Card / Bank Transfer (Morning Invoice)",
+    pay_morning_title: "Pay via Morning / Grow (Receipt included):",
+    pay_card: "💳 Credit Card",
+    pay_assist: "💬 Need help / Bank transfer",
     empty_campaigns: "No active campaigns yet",
     empty_stats: "Daily stats will appear once traffic starts",
     empty_finance: "No financial transactions yet",
     empty_leads: "No leads match the selected filter",
     spent_label: "Spent",
+    burn_label: "Est. pace",
+    per_day: "₪/day",
     code_label: "Ref",
     no_name: "Unnamed",
     no_phone: "No phone",
     service_default: "General inquiry",
-    download_receipt: "📄 Download Morning Invoice",
+    download_receipt: "📄 Download Morning Receipt",
     refresh_done: "Data refreshed",
     lead_updated: "Lead status updated",
     assist_sent: "Request sent to FairEdge Digital manager",
@@ -168,9 +249,45 @@ const I18N = {
     tx_sent: "Transfer sent! Balance updates in ~15 sec",
     tx_cancelled: "Payment cancelled",
     no_access: "Access denied",
+    monthly_limit_label: "Monthly budget limit",
+    renew_btn: "🔄 Renew Plan",
+    upgrade_btn: (name, price) => `⬆️ Upgrade to ${name} (+${price} ₪)`,
+    cycle_left: (days, end) => `${days} days left (until ${end})`,
+    cycle_expired: "Billing cycle ended — please renew",
+    btn_new_campaign: "+ Campaign",
+    new_camp_label: "New Campaign Name",
+    btn_create: "Create",
+    btn_cancel: "Cancel",
+    camp_created: "Campaign created!",
+    camp_deleted: "Campaign removed",
+    confirm_delete_camp: "Delete this campaign?",
+    reg_title: "Launch Your FairEdge Hub",
+    reg_sub: "Enter your details, pick a plan, and launch your first Telegram Ads campaign.",
+    reg_name_label: "Your Name",
+    reg_company_label: "Company / Business Name",
+    reg_phone_label: "Phone / WhatsApp",
+    reg_campaign_label: "First Campaign Name",
+    reg_plan_label: "Choose Your Plan",
+    plan_basic_desc: "Ad budget up to 2,500 ₪/month",
+    plan_growth_desc: "Ad budget 2,500 – 6,000 ₪/month",
+    plan_scale_desc: "Ad budget up to 12,000 ₪/month",
+    reg_submit: "🚀 Create Account & Start Campaign",
+    reg_fill_all: "Please fill in your name, company name, and phone",
+    reg_success: "Account created! Welcome to FairEdge Hub",
+    limit_reached_msg: (plan, limit) => `Monthly budget limit reached for ${plan} (${limit} ₪/mo). Upgrade your plan to add more budget.`,
+    payment_success_toast: "✅ Payment received! Updating your account...",
+    payment_fail_toast: "Payment was not completed",
+    fixed_upgrade_summary: (name, price) => `Upgrade to <b>${name}</b> plan — Total: <b>${price} ₪</b>`,
+    fixed_renew_summary: (name, price) => `30-day renewal (<b>${name}</b> plan) — Total: <b>${price} ₪</b>`,
     stats_line: (imp, clk, leads) => `Impressions: ${imp} · Clicks: ${clk} · Leads: ${leads}`,
   },
 };
+
+function esc(str) {
+  return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[m]));
+}
 
 function detectInitialLang() {
   const saved = localStorage.getItem("fe_hub_lang");
@@ -183,9 +300,28 @@ function detectInitialLang() {
 
 let currentLang = detectInitialLang();
 let lastDashboardData = null;
+let lastLeadsItems = null;
+let selectedRegTariff = "basic";
+let modalMode = "budget_topup"; // budget_topup | tariff_upgrade | subscription_renew
 
 function t(key) {
   return I18N[currentLang]?.[key] ?? I18N.en[key] ?? key;
+}
+
+function rebuildLeadFilterOptions() {
+  const sel = document.getElementById("lead-status-filter");
+  if (!sel) return;
+  const currentVal = sel.value || "";
+  const opts = [
+    ["", t("filter_all")],
+    ["new", t("status_new")],
+    ["in_progress", t("status_in_progress")],
+    ["qualified", t("status_qualified")],
+    ["won", t("status_won")],
+    ["lost", t("status_lost")],
+  ];
+  sel.innerHTML = opts.map(([v, label]) => `<option value="${v}">${esc(label)}</option>`).join("");
+  sel.value = currentVal;
 }
 
 function applyLanguage(lang, rerender = true) {
@@ -206,12 +342,15 @@ function applyLanguage(lang, rerender = true) {
     }
   });
 
+  rebuildLeadFilterOptions();
+
   if (rerender && lastDashboardData) {
+    renderClientHeader(lastDashboardData.client);
     renderCampaigns(lastDashboardData.campaigns || []);
     renderDailyStats(lastDashboardData.daily_stats || []);
     renderTransactions(lastDashboardData.transactions || []);
-    if (document.getElementById("tab-leads").classList.contains("active")) {
-      loadLeads();
+    if (lastLeadsItems !== null) {
+      renderLeads(lastLeadsItems);
     }
   }
 }
@@ -225,9 +364,10 @@ function showToast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
   el.style.display = "block";
-  setTimeout(() => {
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
     el.style.display = "none";
-  }, 3500);
+  }, 3800);
 }
 
 async function apiRequest(path, options = {}) {
@@ -238,12 +378,16 @@ async function apiRequest(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers, cache: "no-store" });
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.detail || `API Error (${res.status})`);
+    const detail = typeof data.detail === "string" ? data.detail : (data.detail?.message || `API Error (${res.status})`);
+    const err = new Error(detail);
+    err.status = res.status;
+    err.data = data.detail;
+    throw err;
   }
-  return res.json();
+  return data;
 }
 
 function encodeCommentPayloadBase64(comment) {
@@ -288,12 +432,59 @@ function encodeCommentPayloadBase64(comment) {
   return btoa(binary);
 }
 
+function showOnboardingScreen() {
+  document.getElementById("main-app").classList.add("hidden");
+  document.getElementById("wallet-bar").classList.add("hidden");
+  document.getElementById("onboarding-view").classList.remove("hidden");
+
+  const u = tg?.initDataUnsafe?.user;
+  const nameInput = document.getElementById("reg-fullname");
+  if (u && !nameInput.value) {
+    nameInput.value = [u.first_name, u.last_name].filter(Boolean).join(" ");
+  }
+}
+
+function showMainApp() {
+  document.getElementById("onboarding-view").classList.add("hidden");
+  document.getElementById("main-app").classList.remove("hidden");
+  document.getElementById("wallet-bar").classList.remove("hidden");
+}
+
+function renderClientHeader(cl) {
+  document.getElementById("company-name").textContent = cl.company_name;
+  document.getElementById("balance-ils").textContent = `${Number(cl.balance_ils || 0).toFixed(2)} ₪`;
+  document.getElementById("plan-badge").textContent = `${cl.tariff_name || "Basic"} · ${Number(cl.tariff_price_ils || 1200).toFixed(0)} ₪`;
+
+  const cycleEl = document.getElementById("cycle-info");
+  if (cl.days_left <= 0) {
+    cycleEl.textContent = t("cycle_expired");
+    cycleEl.style.color = "#f87171";
+  } else {
+    cycleEl.textContent = I18N[currentLang].cycle_left(cl.days_left, (cl.cycle_end || "—").slice(0, 10));
+    cycleEl.style.color = "#cbd5e1";
+  }
+
+  const added = Number(cl.monthly_budget_added_ils || 0);
+  const limit = Number(cl.monthly_budget_limit_ils || 2500);
+  const pct = limit > 0 ? Math.min(100, Math.round((added / limit) * 100)) : 0;
+  document.getElementById("limit-text").textContent = `${added.toFixed(0)} / ${limit.toFixed(0)} ₪`;
+  document.getElementById("limit-fill").style.width = `${pct}%`;
+
+  const upgBtn = document.getElementById("upgrade-plan-btn");
+  if (cl.next_tariff && cl.upgrade_price_ils > 0) {
+    upgBtn.textContent = I18N[currentLang].upgrade_btn(cl.next_tariff_name, cl.upgrade_price_ils);
+    upgBtn.classList.remove("hidden");
+  } else {
+    upgBtn.classList.add("hidden");
+  }
+}
+
 async function loadDashboard() {
   try {
     const data = await apiRequest("/me/dashboard");
+    showMainApp();
     lastDashboardData = data;
-    document.getElementById("company-name").textContent = data.client.company_name;
-    document.getElementById("balance-ils").textContent = `${data.client.balance_ils.toFixed(2)} ₪`;
+    renderClientHeader(data.client);
 
     const summary = data.leads_summary || {};
     const total = Object.values(summary).reduce((a, b) => a + b, 0);
@@ -305,6 +496,10 @@ async function loadDashboard() {
     renderDailyStats(data.daily_stats || []);
     renderTransactions(data.transactions || []);
   } catch (err) {
+    if (err.status === 403) {
+      showOnboardingScreen();
+      return;
+    }
     document.getElementById("company-name").textContent = t("no_access");
     showToast(err.message);
   }
@@ -313,13 +508,14 @@ async function loadDashboard() {
 function renderCampaigns(campaigns) {
   const container = document.getElementById("campaigns-list");
   if (!campaigns.length) {
-    container.innerHTML = `<div class="card empty-state">${t("empty_campaigns")}</div>`;
+    container.innerHTML = `<div class="card empty-state">${esc(t("empty_campaigns"))}</div>`;
     return;
   }
 
   container.innerHTML = campaigns.map((c) => {
     const alloc = Number(c.budget_allocated_ils || 0);
     const spent = Number(c.budget_spent_ils || 0);
+    const burn = Number(c.estimated_daily_burn || 0);
     const pct = alloc > 0 ? Math.min(100, Math.round((spent / alloc) * 100)) : 0;
     const mode = PACING_ORDER.includes(c.pacing_mode) ? c.pacing_mode : "normal";
     const idx = PACING_ORDER.indexOf(mode);
@@ -328,24 +524,30 @@ function renderCampaigns(campaigns) {
       <div class="card">
         <div class="card-row">
           <div>
-            <div class="card-title">${c.title}</div>
-            <div class="card-sub">${t("spent_label")}: ${spent.toFixed(2)} ₪ ${alloc > 0 ? `/ ${alloc.toFixed(0)} ₪` : ""}</div>
+            <div class="card-title">${esc(c.title)}</div>
+            <div class="card-sub">
+              ${esc(t("spent_label"))}: ${spent.toFixed(2)} ₪ ${alloc > 0 ? `/ ${alloc.toFixed(0)} ₪` : ""}
+              ${burn > 0 ? ` · ${esc(t("burn_label"))}: ~${burn.toFixed(1)} ${esc(t("per_day"))}` : ""}
+            </div>
           </div>
-          <span class="status-pill status-${c.status}">${t("status_" + c.status)}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="status-pill status-${esc(c.status)}">${esc(t("status_" + c.status))}</span>
+            <button type="button" class="btn-danger-ghost" onclick="deleteCampaign(${c.id})" title="Delete">🗑</button>
+          </div>
         </div>
         ${alloc > 0 ? `<div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>` : ""}
 
         <div class="pacing-box">
           <div class="pacing-header">
-            <span class="pacing-label">${t("pacing_title")}</span>
-            <span class="pacing-current">${t("pace_" + mode)}</span>
+            <span class="pacing-label">${esc(t("pacing_title"))}</span>
+            <span class="pacing-current">${esc(t("pace_" + mode))}</span>
           </div>
           <div class="pacing-controls">
             <button type="button" class="pace-step-btn" onclick="stepPacing(${c.id}, '${mode}', -1)" ${idx <= 0 ? "disabled" : ""}>
-              − ${t("pace_slower")}
+              − ${esc(t("pace_slower"))}
             </button>
             <button type="button" class="pace-step-btn boost" onclick="stepPacing(${c.id}, '${mode}', 1)" ${idx >= PACING_ORDER.length - 1 ? "disabled" : ""}>
-              + ${t("pace_faster")}
+              + ${esc(t("pace_faster"))}
             </button>
           </div>
           <div class="pacing-pills">
@@ -381,10 +583,21 @@ window.setCampaignPacing = async function (campaignId, newMode) {
   }
 };
 
+window.deleteCampaign = async function (campaignId) {
+  if (!window.confirm(t("confirm_delete_camp"))) return;
+  try {
+    await apiRequest(`/me/campaigns/${campaignId}`, { method: "DELETE" });
+    showToast(t("camp_deleted"));
+    loadDashboard();
+  } catch (err) {
+    showToast(err.message);
+  }
+};
+
 function renderDailyStats(stats) {
   const container = document.getElementById("stats-list");
   if (!stats.length) {
-    container.innerHTML = `<div class="card empty-state">${t("empty_stats")}</div>`;
+    container.innerHTML = `<div class="card empty-state">${esc(t("empty_stats"))}</div>`;
     return;
   }
 
@@ -392,8 +605,8 @@ function renderDailyStats(stats) {
     <div class="card">
       <div class="card-row">
         <div>
-          <div class="card-title">${s.stat_date}</div>
-          <div class="card-sub">${I18N[currentLang].stats_line(s.impressions, s.clicks, s.leads_count)}</div>
+          <div class="card-title">${esc(s.stat_date)}</div>
+          <div class="card-sub">${esc(I18N[currentLang].stats_line(s.impressions, s.clicks, s.leads_count))}</div>
         </div>
         <div class="card-title" style="color: var(--emerald-main); direction: ltr;">${Number(s.spend_ils).toFixed(2)} ₪</div>
       </div>
@@ -404,7 +617,7 @@ function renderDailyStats(stats) {
 function renderTransactions(txs) {
   const container = document.getElementById("transactions-list");
   if (!txs.length) {
-    container.innerHTML = `<div class="card empty-state">${t("empty_finance")}</div>`;
+    container.innerHTML = `<div class="card empty-state">${esc(t("empty_finance"))}</div>`;
     return;
   }
 
@@ -413,54 +626,58 @@ function renderTransactions(txs) {
       <div class="card-row">
         <div>
           <div class="card-title" style="direction:ltr; text-align:start;">+${Number(tx.amount_ils).toFixed(2)} ₪ ${tx.amount_ton ? `(${tx.amount_ton} TON)` : ""}</div>
-          <div class="card-sub">${tx.created_at} ${tx.payment_memo ? `· ${t("code_label")}: ${tx.payment_memo}` : ""}</div>
-          ${tx.morning_doc_url ? `<a class="doc-link" href="${tx.morning_doc_url}" target="_blank">${t("download_receipt")}</a>` : ""}
+          <div class="card-sub">${esc(tx.created_at)} ${tx.payment_memo ? `· ${esc(t("code_label"))}: ${esc(tx.payment_memo)}` : ""}</div>
+          ${tx.morning_doc_url ? `<a class="doc-link" href="${esc(tx.morning_doc_url)}" target="_blank">${esc(t("download_receipt"))}</a>` : ""}
         </div>
-        <span class="status-pill status-${tx.status}">${t("status_" + tx.status)}</span>
+        <span class="status-pill status-${esc(tx.status)}">${esc(t("status_" + tx.status))}</span>
       </div>
     </div>
   `).join("");
 }
 
+function renderLeads(items) {
+  const container = document.getElementById("leads-list");
+  if (!items || !items.length) {
+    container.innerHTML = `<div class="card empty-state">${esc(t("empty_leads"))}</div>`;
+    return;
+  }
+
+  container.innerHTML = items.map((l) => {
+    const st = (l.status || "new").trim();
+    const quizHtml = l.quiz_answers && typeof l.quiz_answers === "object"
+      ? `<div class="quiz-box">${Object.entries(l.quiz_answers).map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>`
+      : "";
+    return `
+      <div class="card">
+        <div class="card-row">
+          <div>
+            <div class="card-title">${esc(l.lead_name || t("no_name"))} ${l.lead_username ? `(@${esc(l.lead_username)})` : ""}</div>
+            <div class="card-sub">📞 ${esc(l.lead_phone || t("no_phone"))} · ${esc(l.service_interest || t("service_default"))}</div>
+          </div>
+          <span class="status-pill status-${esc(st)}">${esc(t("status_" + st))}</span>
+        </div>
+        ${quizHtml}
+        <div class="lead-controls">
+          <select onchange="updateLeadStatus(${l.id}, this.value)">
+            <option value="new" ${st === "new" ? "selected" : ""}>${esc(t("status_new"))}</option>
+            <option value="in_progress" ${st === "in_progress" ? "selected" : ""}>${esc(t("status_in_progress"))}</option>
+            <option value="qualified" ${st === "qualified" ? "selected" : ""}>${esc(t("status_qualified"))}</option>
+            <option value="won" ${st === "won" ? "selected" : ""}>${esc(t("status_won"))}</option>
+            <option value="lost" ${st === "lost" ? "selected" : ""}>${esc(t("status_lost"))}</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
 async function loadLeads() {
   const statusFilter = document.getElementById("lead-status-filter").value;
   const query = statusFilter ? `?status=${encodeURIComponent(statusFilter)}` : "";
-  const container = document.getElementById("leads-list");
-
   try {
     const data = await apiRequest(`/me/leads${query}`);
-    const items = data.items || [];
-    if (!items.length) {
-      container.innerHTML = `<div class="card empty-state">${t("empty_leads")}</div>`;
-      return;
-    }
-
-    container.innerHTML = items.map((l) => {
-      const quizHtml = l.quiz_answers
-        ? `<div class="quiz-box">${Object.entries(l.quiz_answers).map(([k, v]) => `<div><b>${k}:</b> ${v}</div>`).join("")}</div>`
-        : "";
-      return `
-        <div class="card">
-          <div class="card-row">
-            <div>
-              <div class="card-title">${l.lead_name || t("no_name")} ${l.lead_username ? `(@${l.lead_username})` : ""}</div>
-              <div class="card-sub">📞 ${l.lead_phone || t("no_phone")} · ${l.service_interest || t("service_default")}</div>
-            </div>
-            <span class="status-pill status-${l.status}">${t("status_" + l.status)}</span>
-          </div>
-          ${quizHtml}
-          <div class="lead-controls">
-            <select onchange="updateLeadStatus(${l.id}, this.value)">
-              <option value="new" ${l.status === "new" ? "selected" : ""}>${t("status_new")}</option>
-              <option value="in_progress" ${l.status === "in_progress" ? "selected" : ""}>${t("status_in_progress")}</option>
-              <option value="qualified" ${l.status === "qualified" ? "selected" : ""}>${t("status_qualified")}</option>
-              <option value="won" ${l.status === "won" ? "selected" : ""}>${t("status_won")}</option>
-              <option value="lost" ${l.status === "lost" ? "selected" : ""}>${t("status_lost")}</option>
-            </select>
-          </div>
-        </div>
-      `;
-    }).join("");
+    lastLeadsItems = data.items || [];
+    renderLeads(lastLeadsItems);
   } catch (err) {
     showToast(err.message);
   }
@@ -473,12 +690,79 @@ window.updateLeadStatus = async function (leadId, newStatus) {
       body: JSON.stringify({ status: newStatus }),
     });
     showToast(t("lead_updated"));
+    if (lastLeadsItems) {
+      const found = lastLeadsItems.find((x) => x.id === leadId);
+      if (found) found.status = newStatus;
+      renderLeads(lastLeadsItems);
+    }
     loadDashboard();
   } catch (err) {
     showToast(err.message);
   }
 };
 
+// Саморегистрация
+document.querySelectorAll(".tariff-option").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tariff-option").forEach((b) => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    selectedRegTariff = btn.dataset.tariff;
+  });
+});
+
+document.getElementById("reg-submit-btn").addEventListener("click", async () => {
+  const full_name = document.getElementById("reg-fullname").value.trim();
+  const company_name = document.getElementById("reg-company").value.trim();
+  const phone = document.getElementById("reg-phone").value.trim();
+  const first_campaign_title = document.getElementById("reg-campaign").value.trim() || "Telegram Ads — Main";
+
+  if (full_name.length < 2 || company_name.length < 2 || phone.length < 7) {
+    showToast(t("reg_fill_all"));
+    return;
+  }
+
+  const btn = document.getElementById("reg-submit-btn");
+  btn.disabled = true;
+  try {
+    await apiRequest("/public/register", {
+      method: "POST",
+      body: JSON.stringify({ full_name, company_name, phone, tariff: selectedRegTariff, first_campaign_title }),
+    });
+    showToast(t("reg_success"));
+    await loadDashboard();
+  } catch (err) {
+    showToast(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// Создание кампании
+const createCampBox = document.getElementById("create-camp-box");
+document.getElementById("open-create-camp-btn").addEventListener("click", () => {
+  createCampBox.classList.toggle("hidden");
+});
+document.getElementById("create-camp-cancel").addEventListener("click", () => {
+  createCampBox.classList.add("hidden");
+});
+document.getElementById("create-camp-submit").addEventListener("click", async () => {
+  const title = document.getElementById("new-camp-title").value.trim();
+  if (title.length < 2) return;
+  try {
+    await apiRequest("/me/campaigns", {
+      method: "POST",
+      body: JSON.stringify({ title, platform: "telegram" }),
+    });
+    document.getElementById("new-camp-title").value = "";
+    createCampBox.classList.add("hidden");
+    showToast(t("camp_created"));
+    loadDashboard();
+  } catch (err) {
+    showToast(err.message);
+  }
+});
+
+// Переключение языка и вкладок
 document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang, true));
 });
@@ -500,10 +784,66 @@ document.getElementById("refresh-btn").addEventListener("click", () => {
   showToast(t("refresh_done"));
 });
 
+// Модальное окно оплаты (Бюджет / Апгрейд / Продление)
 const modal = document.getElementById("topup-modal");
 const amountInput = document.getElementById("topup-amount-input");
 
-document.getElementById("open-topup-btn").addEventListener("click", () => modal.classList.add("open"));
+function openPaymentModal(mode) {
+  modalMode = mode;
+  const cl = lastDashboardData?.client || {};
+  const warnBox = document.getElementById("limit-warning-box");
+  const fixedBox = document.getElementById("modal-fixed-summary");
+  const amtGroup = document.getElementById("topup-amount-group");
+  const tonSection = document.getElementById("ton-pay-section");
+  const titleEl = document.getElementById("modal-title-el");
+
+  warnBox.classList.add("hidden");
+
+  if (mode === "tariff_upgrade") {
+    titleEl.textContent = t("modal_upgrade_title");
+    amtGroup.classList.add("hidden");
+    tonSection.classList.add("hidden");
+    fixedBox.innerHTML = I18N[currentLang].fixed_upgrade_summary(cl.next_tariff_name || "Growth", cl.upgrade_price_ils || 400);
+    fixedBox.classList.remove("hidden");
+  } else if (mode === "subscription_renew") {
+    titleEl.textContent = t("modal_renew_title");
+    amtGroup.classList.add("hidden");
+    tonSection.classList.add("hidden");
+    fixedBox.innerHTML = I18N[currentLang].fixed_renew_summary(cl.tariff_name || "Basic", cl.tariff_price_ils || 1200);
+    fixedBox.classList.remove("hidden");
+  } else {
+    titleEl.textContent = t("modal_title");
+    amtGroup.classList.remove("hidden");
+    tonSection.classList.remove("hidden");
+    fixedBox.classList.add("hidden");
+  }
+
+  modal.classList.add("open");
+}
+
+function showTariffLimitWarning(errData) {
+  const cl = lastDashboardData?.client || {};
+  const warnBox = document.getElementById("limit-warning-box");
+  const planName = errData?.current_tariff_name || cl.tariff_name || "Basic";
+  const limit = errData?.limit_ils || cl.monthly_budget_limit_ils || 2500;
+  document.getElementById("limit-warning-text").textContent = I18N[currentLang].limit_reached_msg(planName, limit);
+
+  const upgBtn = document.getElementById("limit-upgrade-btn");
+  const nextName = errData?.next_tariff_name || cl.next_tariff_name;
+  const upgPrice = errData?.upgrade_price_ils || cl.upgrade_price_ils;
+  if (nextName && upgPrice) {
+    upgBtn.textContent = I18N[currentLang].upgrade_btn(nextName, upgPrice);
+    upgBtn.classList.remove("hidden");
+  } else {
+    upgBtn.classList.add("hidden");
+  }
+  warnBox.classList.remove("hidden");
+}
+
+document.getElementById("open-topup-btn").addEventListener("click", () => openPaymentModal("budget_topup"));
+document.getElementById("renew-plan-btn").addEventListener("click", () => openPaymentModal("subscription_renew"));
+document.getElementById("upgrade-plan-btn").addEventListener("click", () => openPaymentModal("tariff_upgrade"));
+document.getElementById("limit-upgrade-btn").addEventListener("click", () => openPaymentModal("tariff_upgrade"));
 document.getElementById("close-topup-btn").addEventListener("click", () => modal.classList.remove("open"));
 
 document.querySelectorAll(".preset-btn").forEach((btn) => {
@@ -548,19 +888,69 @@ document.getElementById("pay-ton-btn").addEventListener("click", async () => {
     showToast(`${t("tx_sent")} (${invoice.payment_memo})`);
     setTimeout(loadDashboard, 16000);
   } catch (err) {
+    if (err.status === 402) {
+      showTariffLimitWarning(err.data);
+      return;
+    }
     showToast(err.message || t("tx_cancelled"));
   }
 });
 
+async function startMorningPayment(group) {
+  const cl = lastDashboardData?.client || {};
+  const payload = {
+    group,
+    lang: currentLang,
+    purpose: modalMode,
+  };
+
+  if (modalMode === "budget_topup") {
+    const amountIls = Number(amountInput.value);
+    if (!amountIls || amountIls < 20) {
+      showToast(t("min_amount"));
+      return;
+    }
+    payload.amount_ils = amountIls;
+  } else if (modalMode === "tariff_upgrade") {
+    payload.target_tariff = cl.next_tariff;
+  } else if (modalMode === "subscription_renew") {
+    payload.target_tariff = cl.tariff;
+  }
+
+  try {
+    const res = await apiRequest("/payments/morning/form", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    modal.classList.remove("open");
+    if (tg?.openLink) {
+      tg.openLink(res.url);
+    } else {
+      window.open(res.url, "_blank");
+    }
+  } catch (err) {
+    if (err.status === 402) {
+      showTariffLimitWarning(err.data);
+      return;
+    }
+    showToast(err.message);
+  }
+}
+
+document.getElementById("pay-morning-card").addEventListener("click", () => startMorningPayment(100));
+document.getElementById("pay-morning-bit").addEventListener("click", () => startMorningPayment(120));
+document.getElementById("pay-morning-apple").addEventListener("click", () => startMorningPayment(160));
+document.getElementById("pay-morning-google").addEventListener("click", () => startMorningPayment(150));
+
 document.getElementById("pay-assist-btn").addEventListener("click", async () => {
-  const amountIls = Number(amountInput.value) || null;
+  const amountIls = modalMode === "budget_topup" ? (Number(amountInput.value) || null) : null;
   try {
     await apiRequest("/payments/ton/assist", {
       method: "POST",
       body: JSON.stringify({
         preferred_method: "credit_card",
         amount_ils: amountIls,
-        comment: `Payment assist (${currentLang.toUpperCase()})`,
+        comment: `${modalMode} (${currentLang.toUpperCase()})`,
       }),
     });
     modal.classList.remove("open");
@@ -569,6 +959,14 @@ document.getElementById("pay-assist-btn").addEventListener("click", async () => 
     showToast(err.message);
   }
 });
+
+// Проверка возврата после оплаты Morning
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("payment") === "success") {
+  setTimeout(() => showToast(t("payment_success_toast")), 600);
+} else if (urlParams.get("payment") === "failure") {
+  setTimeout(() => showToast(t("payment_fail_toast")), 600);
+}
 
 applyLanguage(currentLang, false);
 loadDashboard();
