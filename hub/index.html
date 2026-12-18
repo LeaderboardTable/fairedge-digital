@@ -7,6 +7,35 @@
   <link rel="stylesheet" href="./style.css" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
+  <style>
+    .hidden { display: none !important; }
+    .onboard-card { background: rgba(17, 24, 39, 0.92); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+    .onboard-title { font-size: 20px; font-weight: 700; margin: 0 0 6px; color: #f9fafb; }
+    .onboard-sub { font-size: 13px; color: #9ca3af; margin: 0 0 16px; line-height: 1.45; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 5px; }
+    .form-input { width: 100%; box-sizing: border-box; background: #0f172a; border: 1px solid #334155; color: #f9fafb; border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none; }
+    .form-input:focus { border-color: #10b981; }
+    .tariff-grid { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 16px; }
+    .tariff-option { text-align: start; background: #0f172a; border: 1.5px solid #334155; border-radius: 12px; padding: 12px 14px; color: #f9fafb; cursor: pointer; transition: 0.15s; }
+    .tariff-option.selected { border-color: #10b981; background: rgba(16, 185, 129, 0.12); }
+    .tariff-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .tariff-price { color: #10b981; direction: ltr; }
+    .tariff-desc { font-size: 12px; color: #9ca3af; }
+    .plan-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #cbd5e1; }
+    .plan-pill { background: rgba(16,185,129,0.18); color: #34d399; padding: 3px 9px; border-radius: 999px; font-weight: 600; }
+    .limit-wrap { margin-top: 8px; }
+    .limit-label { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .plan-actions-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn-outline-emerald { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+    .btn-danger-ghost { background: transparent; color: #f87171; border: 1px solid rgba(248,113,113,0.3); padding: 4px 9px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+    .section-head-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .section-head-row .section-title { margin: 0; }
+    .pay-methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .alert-upgrade { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #fde68a; }
+    .fixed-pay-box { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 14px; color: #ecfdf5; }
+  </style>
 </head>
 <body>
   <header class="app-header">
@@ -36,92 +65,199 @@
       </div>
     </div>
 
-    <div class="header-wallet">
+    <div class="header-wallet" id="wallet-bar">
       <div id="ton-connect-btn"></div>
     </div>
   </header>
 
-  <section class="balance-card">
-    <div class="company-badge" id="company-name">...</div>
-    <div class="balance-label" data-i18n="avail_budget">Available Ad Budget</div>
-    <div class="balance-value" id="balance-ils">0.00 ₪</div>
-    <div class="balance-actions">
-      <button class="btn btn-primary" id="open-topup-btn" data-i18n="topup_btn">+ Top Up Budget</button>
-      <button class="btn btn-secondary" id="refresh-btn" title="Refresh">↻</button>
-    </div>
-  </section>
+  <!-- Экран саморегистрации для новых клиентов -->
+  <section id="onboarding-view" class="hidden">
+    <div class="onboard-card">
+      <h2 class="onboard-title" data-i18n="reg_title">Launch Your FairEdge Hub</h2>
+      <p class="onboard-sub" data-i18n="reg_sub">Enter your details, choose a management plan, and start your first Telegram Ads campaign.</p>
 
-  <section class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label" data-i18n="kpi_new">New Leads</div>
-      <div class="kpi-num accent" id="kpi-new">0</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label" data-i18n="kpi_progress">In Progress</div>
-      <div class="kpi-num" id="kpi-progress">0</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label" data-i18n="kpi_total">Total Leads</div>
-      <div class="kpi-num" id="kpi-total">0</div>
-    </div>
-  </section>
-
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="overview" data-i18n="tab_overview">Campaigns</button>
-    <button class="tab-btn" data-tab="leads" data-i18n="tab_leads">Leads</button>
-    <button class="tab-btn" data-tab="finance" data-i18n="tab_finance">Finance</button>
-  </nav>
-
-  <main>
-    <section id="tab-overview" class="tab-panel active">
-      <div class="section-title" data-i18n="sec_campaigns">Active Campaigns</div>
-      <div id="campaigns-list"></div>
-      <div class="section-title" data-i18n="sec_stats">14-Day Performance</div>
-      <div id="stats-list"></div>
-    </section>
-
-    <section id="tab-leads" class="tab-panel">
-      <div style="margin-bottom: 12px;">
-        <select id="lead-status-filter">
-          <option value="" data-i18n="filter_all">All Statuses</option>
-          <option value="new" data-i18n="status_new">New</option>
-          <option value="in_progress" data-i18n="status_in_progress">In Progress</option>
-          <option value="qualified" data-i18n="status_qualified">Qualified</option>
-          <option value="won" data-i18n="status_won">Deal Won</option>
-          <option value="lost" data-i18n="status_lost">Lost</option>
-        </select>
+      <div class="form-group">
+        <label class="form-label" data-i18n="reg_name_label">Your Name</label>
+        <input type="text" id="reg-fullname" class="form-input" />
       </div>
-      <div id="leads-list"></div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="reg_company_label">Company / Business Name</label>
+        <input type="text" id="reg-company" class="form-input" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="reg_phone_label">Phone / WhatsApp</label>
+        <input type="tel" id="reg-phone" class="form-input" placeholder="+972 50 000 0000" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="reg_campaign_label">First Campaign Name</label>
+        <input type="text" id="reg-campaign" class="form-input" value="Telegram Ads — Main" />
+      </div>
+
+      <label class="form-label" data-i18n="reg_plan_label">Choose Your Plan</label>
+      <div class="tariff-grid" id="tariff-cards">
+        <button type="button" class="tariff-option selected" data-tariff="basic">
+          <div class="tariff-top">
+            <span>Basic</span>
+            <span class="tariff-price">1,200 ₪ / mo</span>
+          </div>
+          <div class="tariff-desc" data-i18n="plan_basic_desc">Ad budget up to 2,500 ₪/month</div>
+        </button>
+
+        <button type="button" class="tariff-option" data-tariff="growth">
+          <div class="tariff-top">
+            <span>Growth</span>
+            <span class="tariff-price">1,600 ₪ / mo</span>
+          </div>
+          <div class="tariff-desc" data-i18n="plan_growth_desc">Ad budget 2,500 – 6,000 ₪/month</div>
+        </button>
+
+        <button type="button" class="tariff-option" data-tariff="scale">
+          <div class="tariff-top">
+            <span>Scale</span>
+            <span class="tariff-price">2,100 ₪ / mo</span>
+          </div>
+          <div class="tariff-desc" data-i18n="plan_scale_desc">Ad budget up to 12,000 ₪/month</div>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="reg-submit-btn" data-i18n="reg_submit">
+        🚀 Create Account & Start Campaign
+      </button>
+    </div>
+  </section>
+
+  <!-- Основной кабинет клиента -->
+  <div id="main-app">
+    <section class="balance-card">
+      <div class="company-badge" id="company-name">...</div>
+      <div class="balance-label" data-i18n="avail_budget">Available Ad Budget</div>
+      <div class="balance-value" id="balance-ils">0.00 ₪</div>
+
+      <div class="balance-actions">
+        <button class="btn btn-primary" id="open-topup-btn" data-i18n="topup_btn">+ Top Up Budget</button>
+        <button class="btn btn-secondary" id="refresh-btn" title="Refresh">↻</button>
+      </div>
+
+      <div class="plan-meta-row">
+        <span class="plan-pill" id="plan-badge">Basic</span>
+        <span id="cycle-info">—</span>
+      </div>
+
+      <div class="limit-wrap">
+        <div class="limit-label">
+          <span data-i18n="monthly_limit_label">Monthly budget limit</span>
+          <span id="limit-text" style="direction:ltr;">0 / 2,500 ₪</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="limit-fill" style="width:0%"></div></div>
+      </div>
+
+      <div class="plan-actions-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="renew-plan-btn" data-i18n="renew_btn">🔄 Renew Plan</button>
+        <button type="button" class="btn btn-outline-emerald btn-sm hidden" id="upgrade-plan-btn">⬆️ Upgrade</button>
+      </div>
     </section>
 
-    <section id="tab-finance" class="tab-panel">
-      <div class="section-title" data-i18n="sec_finance">Top-Ups & Invoices</div>
-      <div id="transactions-list"></div>
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_new">New Leads</div>
+        <div class="kpi-num accent" id="kpi-new">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_progress">In Progress</div>
+        <div class="kpi-num" id="kpi-progress">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi_total">Total Leads</div>
+        <div class="kpi-num" id="kpi-total">0</div>
+      </div>
     </section>
-  </main>
 
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="overview" data-i18n="tab_overview">Campaigns</button>
+      <button class="tab-btn" data-tab="leads" data-i18n="tab_leads">Leads</button>
+      <button class="tab-btn" data-tab="finance" data-i18n="tab_finance">Finance</button>
+    </nav>
+
+    <main>
+      <section id="tab-overview" class="tab-panel active">
+        <div class="section-head-row">
+          <div class="section-title" data-i18n="sec_campaigns">Active Campaigns</div>
+          <button type="button" class="btn btn-outline-emerald btn-sm" id="open-create-camp-btn" data-i18n="btn_new_campaign">+ Campaign</button>
+        </div>
+
+        <div id="create-camp-box" class="card hidden" style="margin-bottom:12px;">
+          <label class="form-label" data-i18n="new_camp_label">New Campaign Name</label>
+          <input type="text" id="new-camp-title" class="form-input" style="margin-bottom:10px;" />
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="create-camp-submit" data-i18n="btn_create">Create</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="create-camp-cancel" data-i18n="btn_cancel">Cancel</button>
+          </div>
+        </div>
+
+        <div id="campaigns-list"></div>
+        <div class="section-title" data-i18n="sec_stats">14-Day Performance</div>
+        <div id="stats-list"></div>
+      </section>
+
+      <section id="tab-leads" class="tab-panel">
+        <div style="margin-bottom: 12px;">
+          <select id="lead-status-filter"></select>
+        </div>
+        <div id="leads-list"></div>
+      </section>
+
+      <section id="tab-finance" class="tab-panel">
+        <div class="section-title" data-i18n="sec_finance">Top-Ups & Invoices</div>
+        <div id="transactions-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно оплаты (Бюджет / Апгрейд / Продление) -->
   <div class="modal-backdrop" id="topup-modal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 data-i18n="modal_title">Top Up Ad Budget</h3>
+        <h3 id="modal-title-el" data-i18n="modal_title">Top Up Ad Budget</h3>
         <button class="btn btn-secondary" id="close-topup-btn" style="padding: 6px 12px;">✕</button>
       </div>
 
-      <label class="card-sub" style="display:block; margin-bottom:6px;" data-i18n="modal_amount_label">Amount (₪ ILS)</label>
-      <input type="number" id="topup-amount-input" value="1000" min="50" step="50" />
-
-      <div class="presets">
-        <button type="button" class="preset-btn" data-amount="500">500 ₪</button>
-        <button type="button" class="preset-btn selected" data-amount="1000">1,000 ₪</button>
-        <button type="button" class="preset-btn" data-amount="2500">2,500 ₪</button>
+      <div id="limit-warning-box" class="alert-upgrade hidden">
+        <div id="limit-warning-text" style="margin-bottom:8px;"></div>
+        <button type="button" class="btn btn-primary btn-sm btn-full" id="limit-upgrade-btn"></button>
       </div>
 
-      <button class="btn btn-primary btn-full" id="pay-ton-btn" style="margin-bottom: 10px;" data-i18n="pay_ton">
-        💎 Pay via TON Connect
-      </button>
+      <div id="modal-fixed-summary" class="fixed-pay-box hidden"></div>
 
-      <button class="btn btn-secondary btn-full" id="pay-assist-btn" data-i18n="pay_assist">
-        💳 Card / Bank Transfer (Morning Invoice)
+      <div id="topup-amount-group">
+        <label class="card-sub" style="display:block; margin-bottom:6px;" data-i18n="modal_amount_label">Amount (₪ ILS)</label>
+        <input type="number" id="topup-amount-input" value="1000" min="20" step="50" />
+
+        <div class="presets">
+          <button type="button" class="preset-btn" data-amount="500">500 ₪</button>
+          <button type="button" class="preset-btn selected" data-amount="1000">1,000 ₪</button>
+          <button type="button" class="preset-btn" data-amount="2500">2,500 ₪</button>
+        </div>
+      </div>
+
+      <div id="ton-pay-section">
+        <button class="btn btn-primary btn-full" id="pay-ton-btn" style="margin-bottom: 12px;" data-i18n="pay_ton">
+          💎 Pay via TON Connect
+        </button>
+      </div>
+
+      <div class="card-sub" style="margin-bottom:8px;" data-i18n="pay_morning_title">Pay via Morning / Grow (Receipt included):</div>
+      <div class="pay-methods-grid">
+        <button type="button" class="btn btn-secondary" id="pay-morning-card" data-i18n="pay_card">💳 Credit Card</button>
+        <button type="button" class="btn btn-secondary" id="pay-morning-bit">📲 Bit</button>
+        <button type="button" class="btn btn-secondary" id="pay-morning-apple"> Apple Pay</button>
+        <button type="button" class="btn btn-secondary" id="pay-morning-google">G Pay</button>
+      </div>
+
+      <button class="btn btn-secondary btn-full" id="pay-assist-btn" style="opacity:0.82; font-size:12px;" data-i18n="pay_assist">
+        💬 Need help / Bank transfer
       </button>
     </div>
   </div>
