@@ -303,6 +303,7 @@ let lastDashboardData = null;
 let lastLeadsItems = null;
 let selectedRegTariff = "basic";
 let modalMode = "budget_topup"; // budget_topup | tariff_upgrade | subscription_renew
+let isPaymentBusy = false;
 
 function t(key) {
   return I18N[currentLang]?.[key] ?? I18N.en[key] ?? key;
@@ -583,14 +584,29 @@ window.setCampaignPacing = async function (campaignId, newMode) {
   }
 };
 
-window.deleteCampaign = async function (campaignId) {
-  if (!window.confirm(t("confirm_delete_camp"))) return;
-  try {
-    await apiRequest(`/me/campaigns/${campaignId}`, { method: "DELETE" });
-    showToast(t("camp_deleted"));
-    loadDashboard();
-  } catch (err) {
-    showToast(err.message);
+window.deleteCampaign = function (campaignId) {
+  const runDelete = async () => {
+    try {
+      await apiRequest(`/me/campaigns/${campaignId}`, { method: "DELETE" });
+      showToast(t("camp_deleted"));
+      loadDashboard();
+    } catch (err) {
+      showToast(err.message);
+    }
+  };
+
+  if (tg && typeof tg.showConfirm === "function") {
+    try {
+      tg.showConfirm(t("confirm_delete_camp"), (confirmed) => {
+        if (confirmed) runDelete();
+      });
+      return;
+    } catch (_e) {
+      // Fallback for older Telegram clients
+    }
+  }
+  if (window.confirm(t("confirm_delete_camp"))) {
+    runDelete();
   }
 };
 
@@ -748,6 +764,8 @@ document.getElementById("create-camp-cancel").addEventListener("click", () => {
 document.getElementById("create-camp-submit").addEventListener("click", async () => {
   const title = document.getElementById("new-camp-title").value.trim();
   if (title.length < 2) return;
+  const btn = document.getElementById("create-camp-submit");
+  btn.disabled = true;
   try {
     await apiRequest("/me/campaigns", {
       method: "POST",
@@ -759,6 +777,8 @@ document.getElementById("create-camp-submit").addEventListener("click", async ()
     loadDashboard();
   } catch (err) {
     showToast(err.message);
+  } finally {
+    btn.disabled = false;
   }
 });
 
@@ -845,6 +865,9 @@ document.getElementById("renew-plan-btn").addEventListener("click", () => openPa
 document.getElementById("upgrade-plan-btn").addEventListener("click", () => openPaymentModal("tariff_upgrade"));
 document.getElementById("limit-upgrade-btn").addEventListener("click", () => openPaymentModal("tariff_upgrade"));
 document.getElementById("close-topup-btn").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) modal.classList.remove("open");
+});
 
 document.querySelectorAll(".preset-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -855,12 +878,14 @@ document.querySelectorAll(".preset-btn").forEach((btn) => {
 });
 
 document.getElementById("pay-ton-btn").addEventListener("click", async () => {
+  if (isPaymentBusy) return;
   const amountIls = Number(amountInput.value);
   if (!amountIls || amountIls < 20) {
     showToast(t("min_amount"));
     return;
   }
 
+  isPaymentBusy = true;
   try {
     if (!tonConnectUI.connected) {
       await tonConnectUI.openModal();
@@ -893,10 +918,13 @@ document.getElementById("pay-ton-btn").addEventListener("click", async () => {
       return;
     }
     showToast(err.message || t("tx_cancelled"));
+  } finally {
+    isPaymentBusy = false;
   }
 });
 
 async function startMorningPayment(group) {
+  if (isPaymentBusy) return;
   const cl = lastDashboardData?.client || {};
   const payload = {
     group,
@@ -917,6 +945,7 @@ async function startMorningPayment(group) {
     payload.target_tariff = cl.tariff;
   }
 
+  isPaymentBusy = true;
   try {
     const res = await apiRequest("/payments/morning/form", {
       method: "POST",
@@ -934,6 +963,8 @@ async function startMorningPayment(group) {
       return;
     }
     showToast(err.message);
+  } finally {
+    isPaymentBusy = false;
   }
 }
 
@@ -943,7 +974,9 @@ document.getElementById("pay-morning-apple").addEventListener("click", () => sta
 document.getElementById("pay-morning-google").addEventListener("click", () => startMorningPayment(150));
 
 document.getElementById("pay-assist-btn").addEventListener("click", async () => {
+  if (isPaymentBusy) return;
   const amountIls = modalMode === "budget_topup" ? (Number(amountInput.value) || null) : null;
+  isPaymentBusy = true;
   try {
     await apiRequest("/payments/ton/assist", {
       method: "POST",
@@ -957,6 +990,8 @@ document.getElementById("pay-assist-btn").addEventListener("click", async () => 
     showToast(t("assist_sent"));
   } catch (err) {
     showToast(err.message);
+  } finally {
+    isPaymentBusy = false;
   }
 });
 
