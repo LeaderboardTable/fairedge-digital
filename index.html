@@ -35,18 +35,11 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "FairEdge Digital",
-    "legalName": "יבגני ירמק — FairEdge Digital",
-    "taxID": "342422979",
     "url": "https://fairedge.digital",
     "logo": "https://fairedge.digital/android-chrome-512x512.png",
     "image": "https://fairedge.digital/android-chrome-512x512.png",
     "telephone": "+972-54-764-1587",
     "email": "fairedgemedia@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Jerusalem",
-      "addressCountry": "IL"
-    },
     "description": "Telegram Ads and Smart Bot lead generation agency delivering qualified leads directly to WhatsApp and Telegram.",
     "availableLanguage": ["English", "Hebrew", "Russian"],
     "sameAs": [
@@ -532,7 +525,7 @@
   <footer class="border-t border-brandSurface bg-brandBg py-10 px-4 sm:px-6">
     <div class="max-w-5xl mx-auto space-y-6">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <!-- Brand & Legal Entity Info -->
+        <!-- Brand Info -->
         <div class="space-y-1.5">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-sm bg-brandPrimary"></span>
@@ -540,9 +533,6 @@
           </div>
           <p data-i18n="footerSub" class="text-xs text-brandMuted">
             Telegram Ads &amp; Smart Bot Lead Generation · Worldwide
-          </p>
-          <p data-i18n="footerEntity" class="text-xs text-brandMuted/90">
-            Operated by Evgeny Ermak (יבגני ירמק) · Exempt Dealer (עוסק פטור) No. 342422979 · Jerusalem, Israel
           </p>
         </div>
 
@@ -595,12 +585,6 @@
       <div class="pt-5 border-t border-brandSurface/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-brandMuted">
         <span>© <span id="currentYear">2026</span> FairEdge Digital</span>
         <div class="flex flex-wrap items-center gap-5">
-          <button
-            type="button"
-            onclick="openLegalModal('terms')"
-            class="hover:text-brandText underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brandPrimary rounded"
-            data-i18n="footerTerms"
-          >Terms &amp; Refund Policy</button>
           <button
             type="button"
             onclick="openLegalModal('privacy')"
@@ -722,7 +706,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: LEGAL (TERMS / PRIVACY / ACCESSIBILITY) ==================== -->
+  <!-- ==================== MODAL: LEGAL (PRIVACY / ACCESSIBILITY) ==================== -->
   <div
     id="legalModal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
@@ -850,26 +834,15 @@
         closeBtn: 'Close',
 
         footerSub: 'Telegram Ads & Smart Bot Lead Generation · Worldwide',
-        footerEntity: 'Operated by Evgeny Ermak (יבגני ירמק) · Exempt Dealer (עוסק פטור) No. 342422979 · Jerusalem, Israel',
-        footerTerms: 'Terms & Refund Policy',
         footerPrivacy: 'Privacy Policy',
         footerAccessibility: 'Accessibility Statement',
 
-        legalTermsTitle: 'Terms of Service & Refund Policy',
-        legalTermsBody: [
-          '<strong>1. Business Details:</strong> This website and the services offered under the brand FairEdge Digital are operated by Evgeny Ermak (יבגני ירמק), registered Exempt Dealer (עוסק פטור) No. 342422979, Jerusalem, Israel. Contact: <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> | <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.',
-          '<strong>2. Scope of Services &amp; Delivery:</strong> FairEdge Digital provides digital marketing services, including Telegram Ads campaign setup and management, and custom Smart Bot development for lead qualification. Exact deliverables, pricing, and timelines are agreed in writing via a customized quote prior to payment. Standard campaign and bot setup is typically delivered within 24–48 hours after payment and receipt of required client materials.',
-          '<strong>3. Payments &amp; Receipts:</strong> Payments are accepted via credit card, Bit, or bank transfer through licensed Israeli payment gateways. An official Exempt Dealer receipt (קבלה) is issued for every payment (exempt from VAT under Israeli law).',
-          '<strong>4. Cancellation &amp; Refund Policy:</strong> Cancellations and refunds are handled in accordance with the Israeli Consumer Protection Law (חוק הגנת הצרכן). A client may cancel a service transaction within 14 days of the transaction date or receipt of the written agreement, provided that the service has not yet been fully rendered. Where applicable by law, a cancellation fee of up to 5% of the transaction amount or 100 NIS (whichever is lower) may apply. For custom setup work already performed or advertising budgets already allocated and spent on third-party ad platforms (such as Telegram Ads), refunds apply solely to the unused balance of unexecuted services.',
-          '<strong>5. How to Request Cancellation:</strong> Cancellation or refund inquiries can be submitted at any time via phone/WhatsApp at <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> or email at <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
-        ],
         legalPrivacyTitle: 'Privacy Policy',
         legalPrivacyBody: [
-          '<strong>1. Data Controller:</strong> FairEdge Digital, operated by Evgeny Ermak (יבגני ירמק), Exempt Dealer (עוסק פטור) No. 342422979, Jerusalem, Israel.',
-          '<strong>2. Data We Collect:</strong> We collect only the information you voluntarily submit through our contact forms on this website—specifically your name and preferred contact detail (Telegram handle, WhatsApp, or phone number).',
-          '<strong>3. Purpose of Processing:</strong> We use your submitted details solely to respond to your service inquiry, discuss your marketing needs, and prepare a tailored launch proposal for your business.',
-          '<strong>4. No Third-Party Sharing:</strong> We never sell, rent, or trade your personal contact information to third parties. Payment processing is handled securely by licensed third-party clearing providers; we do not store credit card details on our servers.',
-          '<strong>5. Data Deletion &amp; Contact:</strong> You may request access to, correction of, or permanent deletion of your data at any time by contacting us via phone at <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> or email at <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
+          '<strong>1. Data We Collect:</strong> FairEdge Digital collects only the information you voluntarily submit through our contact forms on this website—specifically your name and preferred contact detail (Telegram handle, WhatsApp, or phone number).',
+          '<strong>2. Purpose of Processing:</strong> We use your submitted details solely to respond to your service inquiry, discuss your marketing needs, and prepare a tailored launch proposal for your business.',
+          '<strong>3. No Third-Party Sharing:</strong> We never sell, rent, or trade your personal contact information to third parties.',
+          '<strong>4. Data Deletion &amp; Contact:</strong> You may request access to, correction of, or permanent deletion of your data at any time by contacting us via phone at <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> or email at <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
         ],
         legalAccessTitle: 'Accessibility Statement',
         legalAccessBody: [
@@ -962,26 +935,15 @@
         closeBtn: 'סגירה',
 
         footerSub: 'Telegram Ads והפקת לידים עם בוט חכם · לכל השפות והאזורים',
-        footerEntity: 'מופעל ע״י יבגני ירמק · עוסק פטור מס׳ 342422979 · ירושלים, ישראל',
-        footerTerms: 'תנאי שימוש ומדיניות ביטולים',
         footerPrivacy: 'מדיניות פרטיות',
         footerAccessibility: 'הצהרת נגישות',
 
-        legalTermsTitle: 'תנאי שימוש ומדיניות ביטולים והחזרים',
-        legalTermsBody: [
-          '<strong>1. פרטי העסק:</strong> אתר זה והשירותים תחת המותג FairEdge Digital מופעלים ע״י יבגני ירמק, עוסק פטור מס׳ 342422979, ירושלים, ישראל. יצירת קשר: <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> | <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.',
-          '<strong>2. מהות השירותים ואספקה:</strong> FairEdge Digital מספקת שירותי שיווק דיגיטלי, הקמה וניהול קמפיינים ב-Telegram Ads ופיתוח בוט חכם לסינון ואיסוף לידים. היקף השירות, התמחור ולוחות הזמנים מסוכמים מראש בכתב בהצעת מחיר מותאמת לפני התשלום. הקמת קמפיין ובוט מתבצעת לרוב תוך 24–48 שעות ממועד אישור התשלום וקבלת החומרים מהלקוח.',
-          '<strong>3. תשלומים וקבלות:</strong> התשלום מתבצע באמצעות כרטיס אשראי, Bit או העברה בנקאית דרך ספקי סליקה מאושרים בישראל. כנגד כל תשלום מופקת קבלה דיגיטלית כחוק (עוסק פטור — העסקה פטורה ממע״מ).',
-          '<strong>4. מדיניות ביטולים והחזרים:</strong> ביטול עסקה והחזר כספי יתבצעו בהתאם להוראות חוק הגנת הצרכן, התשמ״א-1981. לקוח רשאי לבטל עסקת שירות בתוך 14 ימים ממועד ביצוע העסקה או ממועד קבלת מסמך הסיכום, ובלבד שהשירות טרם סופק במלואו. במקרים הקבועים בחוק עשויים לחול דמי ביטול בשיעור של עד 5% מסכום העסקה או 100 ש״ח, לפי הנמוך מביניהם. עבור עבודות הקמה מותאמות אישית שכבר בוצעו או תקציבי פרסום שכבר הועברו ונוצלו בפלטפורמות צד שלישי (כגון Telegram Ads), ההחזר יחול אך ורק על היתרה שטרם נוצלה.',
-          '<strong>5. הגשת בקשת ביטול:</strong> הודעת ביטול או בקשה להחזר ניתן לשלוח בכל עת בטלפון / וואטסאפ <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> או בדוא״ל <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
-        ],
         legalPrivacyTitle: 'מדיניות פרטיות',
         legalPrivacyBody: [
-          '<strong>1. בעל המאגר:</strong> FairEdge Digital, בבעלות יבגני ירמק, עוסק פטור מס׳ 342422979, ירושלים, ישראל.',
-          '<strong>2. איזה מידע אנו אוספים:</strong> אנו אוספים אך ורק את הפרטים שהזנת ביוזמתך בטפסי יצירת הקשר באתר — שם ואמצעי יצירת קשר מועדף (טלגרם, וואטסאפ או מספר טלפון).',
-          '<strong>3. מטרת השימוש במידע:</strong> המידע משמש אותנו אך ורק לצורך חזרה לפנייתך, הבנת צרכי השיווק של העסק שלך והכנת הצעת עבודה מותאמת.',
-          '<strong>4. אי העברה לצד שלישי ואבטחת תשלומים:</strong> איננו מוכרים, משכירים או מעבירים את פרטי הקשר שלך לגורמים שלישיים. סליקת תשלומים מתבצעת בצורה מאובטחת באמצעות ספקי סליקה מורשים, ופרטי אשראי אינם נשמרים בשרתינו.',
-          '<strong>5. מחיקת מידע ויצירת קשר:</strong> ניתן לבקש עיון, תיקון או מחיקה מלאה של פרטיך בכל עת בטלפון <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> או במייל <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
+          '<strong>1. איזה מידע אנו אוספים:</strong> FairEdge Digital אוספת אך ורק את הפרטים שהזנת ביוזמתך בטפסי יצירת הקשר באתר — שם ואמצעי יצירת קשר מועדף (טלגרם, וואטסאפ או מספר טלפון).',
+          '<strong>2. מטרת השימוש במידע:</strong> המידע משמש אותנו אך ורק לצורך חזרה לפנייתך, הבנת צרכי השיווק של העסק שלך והכנת הצעת עבודה מותאמת.',
+          '<strong>3. אי העברה לצד שלישי:</strong> איננו מוכרים, משכירים או מעבירים את פרטי הקשר שלך לגורמים שלישיים.',
+          '<strong>4. מחיקת מידע ויצירת קשר:</strong> ניתן לבקש עיון, תיקון או מחיקה מלאה של פרטיך בכל עת בטלפון <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> או במייל <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
         ],
         legalAccessTitle: 'הצהרת נגישות',
         legalAccessBody: [
@@ -1074,26 +1036,15 @@
         closeBtn: 'Закрыть',
 
         footerSub: 'Telegram Ads и лидогенерация через умного бота · Все языки и регионы',
-        footerEntity: 'ИП Евгений Ермак (יבגני ירמק) · Осек Патур (עוסק פטור) № 342422979 · Иерусалим, Израиль',
-        footerTerms: 'Условия и политика возврата',
         footerPrivacy: 'Политика конфиденциальности',
         footerAccessibility: 'Декларация о доступности',
 
-        legalTermsTitle: 'Условия использования и политика возврата',
-        legalTermsBody: [
-          '<strong>1. Реквизиты бизнеса:</strong> Сайт и услуги под брендом FairEdge Digital предоставляются индивидуальным предпринимателем Евгением Ермаком (יבגני ירמק), статус Осек Патур (עוסק פטור) № 342422979, Иерусалим, Израиль. Контакты: <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> | <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.',
-          '<strong>2. Состав услуг и сроки:</strong> FairEdge Digital оказывает услуги цифрового маркетинга: запуск и ведение кампаний в Telegram Ads, а также разработку умных ботов для квалификации заявок. Точный объём работ, стоимость и сроки фиксируются в письменном предложении до оплаты. Стандартный запуск кампании и бота обычно занимает 24–48 часов после оплаты и получения материалов от клиента.',
-          '<strong>3. Оплата и отчётные документы:</strong> Оплата принимается банковской картой, через Bit или банковским переводом через лицензированные израильские платёжные системы. На каждый платёж выставляется официальная квитанция עוסק פטור (קבלה, без НДС в соответствии с законодательством Израиля).',
-          '<strong>4. Отмена и возврат средств:</strong> Отмена сделки и возврат регулируются израильским Законом о защите прав потребителей (חוק הגנת הצרכן). Клиент вправе отменить заказ в течение 14 дней с даты оплаты или получения письменного подтверждения, если услуга ещё не оказана полностью. В предусмотренных законом случаях может удерживаться комиссия за отмену до 5% от суммы или 100 шекелей (меньшее из двух). При уже выполненных работах по индивидуальной настройке или рекламных бюджетах, уже потраченных на сторонних площадках (например, Telegram Ads), возврату подлежит только неиспользованный остаток средств.',
-          '<strong>5. Порядок обращения:</strong> Запрос на отмену или возврат можно направить в любое время по телефону / WhatsApp <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> или на почту <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
-        ],
         legalPrivacyTitle: 'Политика конфиденциальности',
         legalPrivacyBody: [
-          '<strong>1. Оператор данных:</strong> FairEdge Digital — Евгений Ермак (יבגני ירמק), Осек Патур (עוסק פטור) № 342422979, Иерусалим, Израиль.',
-          '<strong>2. Какие данные мы собираем:</strong> Мы собираем только те данные, которые вы добровольно отправляете через контактные формы на сайте — ваше имя и удобный контакт (Telegram, WhatsApp или номер телефона).',
-          '<strong>3. Цель обработки:</strong> Указанные данные используются исключительно для связи по вашей заявке, обсуждения задач вашего бизнеса и подготовки предложения по запуску.',
-          '<strong>4. Защита данных и платежей:</strong> Мы не продаём и не передаём ваши контактные данные третьим лицам. Оплата обрабатывается лицензированными платёжными провайдерами; данные банковских карт на наших серверах не хранятся.',
-          '<strong>5. Удаление данных и контакты:</strong> Вы можете в любой момент запросить изменение или полное удаление ваших данных по телефону <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> или по почте <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
+          '<strong>1. Какие данные мы собираем:</strong> FairEdge Digital собирает только те данные, которые вы добровольно отправляете через контактные формы на сайте — ваше имя и удобный контакт (Telegram, WhatsApp или номер телефона).',
+          '<strong>2. Цель обработки:</strong> Указанные данные используются исключительно для связи по вашей заявке, обсуждения задач вашего бизнеса и подготовки предложения по запуску.',
+          '<strong>3. Защита от передачи третьим лицам:</strong> Мы не продаём, не передаём и не раскрываем ваши контактные данные третьим лицам.',
+          '<strong>4. Удаление данных и контакты:</strong> Вы можете в любой момент запросить изменение или полное удаление ваших данных по телефону <a href="tel:+972547641587" dir="ltr" class="text-brandPrimary underline">+972 54-764-1587</a> или по почте <a href="mailto:fairedgemedia@gmail.com" dir="ltr" class="text-brandPrimary underline">fairedgemedia@gmail.com</a>.'
         ],
         legalAccessTitle: 'Декларация о доступности (הצהרת נגישות)',
         legalAccessBody: [
@@ -1200,19 +1151,8 @@
       const titleEl = document.getElementById('legalModalTitle');
       const bodyEl = document.getElementById('legalModalBody');
 
-      let title = '';
-      let paragraphs = [];
-
-      if (type === 'terms') {
-        title = t.legalTermsTitle;
-        paragraphs = t.legalTermsBody;
-      } else if (type === 'privacy') {
-        title = t.legalPrivacyTitle;
-        paragraphs = t.legalPrivacyBody;
-      } else {
-        title = t.legalAccessTitle;
-        paragraphs = t.legalAccessBody;
-      }
+      const title = type === 'privacy' ? t.legalPrivacyTitle : t.legalAccessTitle;
+      const paragraphs = type === 'privacy' ? t.legalPrivacyBody : t.legalAccessBody;
 
       titleEl.textContent = title;
       bodyEl.innerHTML = paragraphs.map((p) => `<p>${p}</p>`).join('');
