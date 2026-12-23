@@ -4,11 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>FairEdge Digital — Client Hub</title>
-  <link rel="stylesheet" href="./style.css?v=2" />
+  <link rel="stylesheet" href="./style.css?v=3" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
   <style>
     .hidden { display: none !important; }
+    .header-right-controls { display: flex; align-items: center; gap: 8px; }
+    .admin-switch-btn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .admin-switch-btn.active { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(16, 185, 129, 0.5); }
+
     .onboard-card { background: rgba(17, 24, 39, 0.92); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
     .onboard-title { font-size: 20px; font-weight: 700; margin: 0 0 6px; color: #f9fafb; }
     .onboard-sub { font-size: 13px; color: #9ca3af; margin: 0 0 16px; line-height: 1.45; }
@@ -29,12 +33,45 @@
     .plan-actions-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
     .btn-outline-emerald { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
-    .btn-danger-ghost { background: transparent; color: #f87171; border: 1px solid rgba(248,113,113,0.3); padding: 4px 9px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+    .btn-danger-ghost { background: transparent; color: #f87171; border: 1px solid rgba(248,113,113,0.35); padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
     .section-head-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .section-head-row .section-title { margin: 0; }
     .pay-methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .alert-upgrade { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 13px; color: #fde68a; }
     .fixed-pay-box { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 14px; color: #ecfdf5; }
+
+    /* Стили Админ-панели */
+    .adm-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .adm-kpi { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 12px; }
+    .adm-kpi-lbl { font-size: 11px; color: #9ca3af; margin-bottom: 4px; }
+    .adm-kpi-val { font-size: 18px; font-weight: 700; color: #f9fafb; direction: ltr; }
+    .adm-kpi-val.emerald { color: #34d399; }
+    .adm-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .adm-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .adm-filter-btn { background: #111827; border: 1px solid #374151; color: #cbd5e1; border-radius: 999px; padding: 6px 12px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .adm-filter-btn.active { background: rgba(16,185,129,0.18); border-color: #10b981; color: #34d399; font-weight: 600; }
+    .adm-client-card { background: #111827; border: 1px solid #1f2937; border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+    .adm-client-head { padding: 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .adm-client-head:active { background: rgba(255,255,255,0.03); }
+    .adm-client-body { padding: 0 14px 14px; border-top: 1px solid #1f2937; }
+    .adm-subblock { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; margin-top: 12px; }
+    .adm-sub-title { font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .adm-camp-box { background: #111827; border: 1px solid #263147; border-radius: 12px; padding: 11px; margin-bottom: 10px; }
+    .adm-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .adm-row-3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .curr-toggle { display: inline-flex; background: #0f172a; border: 1px solid #334155; border-radius: 8px; overflow: hidden; }
+    .curr-btn { background: transparent; border: none; color: #94a3b8; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .curr-btn.active { background: #10b981; color: #052e16; }
+    .adm-conv-hint { font-size: 11px; color: #34d399; margin: -4px 0 8px; }
+    .adm-slider { width: 100%; accent-color: #10b981; margin: 6px 0; }
+    .adm-check-row { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #cbd5e1; margin: 8px 0; }
+    .adm-check-row label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .danger-zone { margin-top: 14px; border: 1px dashed rgba(248, 113, 113, 0.35); border-radius: 12px; background: rgba(127, 29, 29, 0.08); }
+    .danger-zone summary { padding: 10px 12px; font-size: 12px; color: #fca5a5; cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .danger-zone summary::-webkit-details-marker { display: none; }
+    .danger-zone-inner { padding: 0 12px 12px; border-top: 1px solid rgba(248, 113, 113, 0.2); }
+    .adm-badge-new { background: rgba(59, 130, 246, 0.2); color: #93c5fd; font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .adm-badge-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -58,10 +95,13 @@
         </div>
       </div>
 
-      <div class="lang-switcher" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang="he">עב</button>
-        <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <div class="header-right-controls">
+        <button type="button" class="admin-switch-btn hidden" id="admin-toggle-btn">🛠 Админ</button>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="he">עב</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
       </div>
     </div>
 
@@ -69,6 +109,72 @@
       <div id="ton-connect-btn"></div>
     </div>
   </header>
+
+  <!-- АДМИН-ПАНЕЛЬ (доступна только ADMIN_TELEGRAM_ID на сервере) -->
+  <section id="admin-view" class="hidden" dir="ltr">
+    <div class="adm-kpi-grid">
+      <div class="adm-kpi">
+        <div class="adm-kpi-lbl">Клиентов</div>
+        <div class="adm-kpi-val" id="adm-kpi-clients">0</div>
+      </div>
+      <div class="adm-kpi">
+        <div class="adm-kpi-lbl">Суммарный баланс</div>
+        <div class="adm-kpi-val emerald" id="adm-kpi-balance">0 ₪</div>
+      </div>
+      <div class="adm-kpi">
+        <div class="adm-kpi-lbl">Лидов сегодня / всего</div>
+        <div class="adm-kpi-val" id="adm-kpi-leads">0 / 0</div>
+      </div>
+      <div class="adm-kpi">
+        <div class="adm-kpi-lbl">Курс TON / ₪</div>
+        <div class="adm-kpi-val" id="adm-kpi-ton">—</div>
+      </div>
+    </div>
+
+    <div class="adm-toolbar">
+      <button type="button" class="btn btn-primary btn-sm" id="adm-open-add-client">+ Добавить клиента</button>
+      <button type="button" class="btn btn-outline-emerald btn-sm" id="adm-export-cur">📊 Excel (тек. мес.)</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="adm-export-prev">📅 Прошлый мес.</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="adm-refresh-btn">↻</button>
+    </div>
+
+    <!-- Форма ручного добавления клиента (/add_client) -->
+    <div id="adm-add-client-box" class="onboard-card hidden" style="padding:14px;">
+      <div class="adm-sub-title">
+        <span>Новый клиент (вручную)</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="adm-close-add-client">✕</button>
+      </div>
+      <div class="adm-row-2">
+        <input type="number" id="adm-new-tgid" class="form-input" placeholder="Telegram ID" />
+        <select id="adm-new-tariff" class="form-input">
+          <option value="basic">Basic (1200 ₪)</option>
+          <option value="growth">Growth (1600 ₪)</option>
+          <option value="scale">Scale (2100 ₪)</option>
+        </select>
+      </div>
+      <div class="adm-row-2">
+        <input type="text" id="adm-new-name" class="form-input" placeholder="Имя контакта" />
+        <input type="text" id="adm-new-company" class="form-input" placeholder="Название компании" />
+      </div>
+      <div class="form-group">
+        <input type="tel" id="adm-new-phone" class="form-input" placeholder="Телефон (+972...)" />
+      </div>
+      <button type="button" class="btn btn-primary btn-full btn-sm" id="adm-submit-add-client">✅ Создать клиента</button>
+    </div>
+
+    <div class="form-group">
+      <input type="search" id="adm-search-input" class="form-input" placeholder="🔍 Поиск по компании, имени, TG ID или токену..." />
+    </div>
+
+    <div class="adm-filters" id="adm-filters">
+      <button type="button" class="adm-filter-btn active" data-filter="all">Все</button>
+      <button type="button" class="adm-filter-btn" data-filter="new">Новые (0 ₪)</button>
+      <button type="button" class="adm-filter-btn" data-filter="low">Низкий баланс</button>
+      <button type="button" class="adm-filter-btn" data-filter="expiring">Истекает тариф</button>
+    </div>
+
+    <div id="adm-clients-list"></div>
+  </section>
 
   <!-- Экран саморегистрации для новых клиентов -->
   <section id="onboarding-view" class="hidden">
@@ -263,6 +369,6 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
