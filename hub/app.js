@@ -300,13 +300,13 @@ function nativeConfirm(message, onConfirm) {
   if (window.confirm(message)) onConfirm();
 }
 
-function copyText(text) {
+window.copyText = function (text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => showToast(`Скопировано: ${text}`)).catch(() => fallbackCopy(text));
   } else {
     fallbackCopy(text);
   }
-}
+};
 
 function fallbackCopy(text) {
   const ta = document.createElement("textarea");
@@ -336,6 +336,7 @@ let isPaymentBusy = false;
 // Состояние админ-панели
 let isAdminUser = false;
 let isAdminViewOpen = false;
+let isAdminBusy = false;
 let adminOverviewData = null;
 let adminFilter = "all";
 const openAdminClientIds = new Set();
@@ -639,7 +640,7 @@ function renderAdminClients() {
                   <b style="color:#34d399;">${PACING_RU[mode]}</b>
                 </div>
                 <input type="range" min="0" max="3" step="1" value="${idx}" class="adm-slider"
-                       onchange="admSetPacing(${cp.id}, PACING_ORDER[this.value])" />
+                       onchange="admSetPacingByIndex(${cp.id}, this.value)" />
                 <div class="pacing-pills">
                   <button type="button" class="pace-pill ${mode === "paused" ? "active" : ""}" onclick="admSetPacing(${cp.id}, 'paused')">⏸</button>
                   <button type="button" class="pace-pill ${mode === "slow" ? "active" : ""}" onclick="admSetPacing(${cp.id}, 'slow')">-30%</button>
@@ -652,8 +653,8 @@ function renderAdminClients() {
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <span style="font-size:11px; color:#cbd5e1; font-weight:600;">Расход за день</span>
                 <div class="curr-toggle">
-                  <button type="button" class="curr-btn ${curr === "TON" ? "active" : ""}" onclick="admSetCampCurr(${cp.id}, 'TON')">TON</button>
-                  <button type="button" class="curr-btn ${curr === "ILS" ? "active" : ""}" onclick="admSetCampCurr(${cp.id}, 'ILS')">₪</button>
+                  <button type="button" id="adm-curr-ton-${cp.id}" class="curr-btn ${curr === "TON" ? "active" : ""}" onclick="admSetCampCurr(${cp.id}, 'TON')">TON</button>
+                  <button type="button" id="adm-curr-ils-${cp.id}" class="curr-btn ${curr === "ILS" ? "active" : ""}" onclick="admSetCampCurr(${cp.id}, 'ILS')">₪</button>
                 </div>
               </div>
               <div class="adm-row-3">
@@ -677,7 +678,7 @@ function renderAdminClients() {
     const dangerCampsHtml = (cl.campaigns || []).map((cp) => `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
         <span style="font-size:12px; color:#e2e8f0;">#${cp.id} ${esc(cp.title)}</span>
-        <button type="button" class="btn-danger-ghost" onclick="admDeleteCampaign(${cp.id}, '${esc(cp.title)}')">Удалить кампанию</button>
+        <button type="button" class="btn-danger-ghost" onclick="admDeleteCampaign(${cp.id})">Удалить кампанию</button>
       </div>
     `).join("");
 
@@ -781,7 +782,7 @@ function renderAdminClients() {
                     <div class="form-label" style="color:#fca5a5;">Удалить клиента полностью (введите ID <b>${cl.id}</b> для разблокировки)</div>
                     <div style="display:flex; gap:6px;">
                       <input type="number" id="adm-del-confirm-${cl.id}" class="form-input" placeholder="Введите ${cl.id}" />
-                      <button type="button" class="btn-danger-ghost" style="white-space:nowrap;" onclick="admDeleteClient(${cl.id}, '${esc(cl.company_name)}')">🗑 Удалить</button>
+                      <button type="button" class="btn-danger-ghost" style="white-space:nowrap;" onclick="admDeleteClient(${cl.id})">🗑 Удалить</button>
                     </div>
                   </div>
                 ` : ""}
@@ -802,7 +803,13 @@ window.admToggleClient = function (clientId) {
 
 window.admSetCampCurr = function (campId, curr) {
   campStatCurrency[campId] = curr;
-  renderAdminClients();
+  const btnTon = document.getElementById(`adm-curr-ton-${campId}`);
+  const btnIls = document.getElementById(`adm-curr-ils-${campId}`);
+  const inp = document.getElementById(`adm-spend-${campId}`);
+  if (btnTon) btnTon.classList.toggle("active", curr === "TON");
+  if (btnIls) btnIls.classList.toggle("active", curr === "ILS");
+  if (inp) inp.placeholder = curr === "TON" ? "TON" : "₪";
+  window.admUpdateConvHint(campId);
 };
 
 window.admUpdateConvHint = function (campId) {
@@ -820,6 +827,11 @@ window.admUpdateConvHint = function (campId) {
   }
 };
 
+window.admSetPacingByIndex = function (campId, idx) {
+  const mode = PACING_ORDER[Number(idx)];
+  if (mode) window.admSetPacing(campId, mode);
+};
+
 window.admSetPacing = async function (campId, mode) {
   try {
     const res = await apiRequest(`/admin/campaigns/${campId}/pacing`, {
@@ -834,6 +846,7 @@ window.admSetPacing = async function (campId, mode) {
 };
 
 window.admSubmitStat = async function (campId) {
+  if (isAdminBusy) return;
   const spend = Number(document.getElementById(`adm-spend-${campId}`)?.value || 0);
   const imps = Number(document.getElementById(`adm-imps-${campId}`)?.value || 0);
   const clicks = Number(document.getElementById(`adm-clicks-${campId}`)?.value || 0);
@@ -842,6 +855,7 @@ window.admSubmitStat = async function (campId) {
     showToast("Введите расход, показы или клики");
     return;
   }
+  isAdminBusy = true;
   try {
     const res = await apiRequest(`/admin/campaigns/${campId}/stat`, {
       method: "POST",
@@ -851,6 +865,8 @@ window.admSubmitStat = async function (campId) {
     await loadAdminOverview();
   } catch (err) {
     showToast(err.message);
+  } finally {
+    isAdminBusy = false;
   }
 };
 
@@ -860,9 +876,11 @@ window.admToggleNewCamp = function (clientId) {
 };
 
 window.admCreateCampaign = async function (clientId) {
+  if (isAdminBusy) return;
   const input = document.getElementById(`adm-newcamp-title-${clientId}`);
   const title = (input?.value || "").trim();
   if (title.length < 2) { showToast("Введите название кампании"); return; }
+  isAdminBusy = true;
   try {
     const res = await apiRequest(`/admin/clients/${clientId}/campaigns`, {
       method: "POST",
@@ -872,10 +890,15 @@ window.admCreateCampaign = async function (clientId) {
     await loadAdminOverview();
   } catch (err) {
     showToast(err.message);
+  } finally {
+    isAdminBusy = false;
   }
 };
 
-window.admDeleteCampaign = function (campId, title) {
+window.admDeleteCampaign = function (campId) {
+  const allCamps = (adminOverviewData?.clients || []).flatMap((c) => c.campaigns || []);
+  const camp = allCamps.find((x) => x.id === campId);
+  const title = camp ? camp.title : `#${campId}`;
   nativeConfirm(`Точно удалить кампанию #${campId} «${title}»? Статистика по ней будет удалена.`, async () => {
     try {
       await apiRequest(`/admin/campaigns/${campId}`, { method: "DELETE" });
@@ -893,10 +916,12 @@ window.admSetTopupVal = function (clientId, amount) {
 };
 
 window.admSubmitTopup = async function (clientId) {
+  if (isAdminBusy) return;
   const amount = Number(document.getElementById(`adm-topup-${clientId}`)?.value || 0);
   if (!amount) { showToast("Укажите сумму"); return; }
   const notify_client = Boolean(document.getElementById(`adm-topup-notify-${clientId}`)?.checked);
   const count_in_limit = Boolean(document.getElementById(`adm-topup-limit-${clientId}`)?.checked);
+  isAdminBusy = true;
   try {
     await apiRequest(`/admin/clients/${clientId}/topup`, {
       method: "POST",
@@ -906,13 +931,17 @@ window.admSubmitTopup = async function (clientId) {
     await loadAdminOverview();
   } catch (err) {
     showToast(err.message);
+  } finally {
+    isAdminBusy = false;
   }
 };
 
 window.admSubmitPlan = async function (clientId, renew) {
+  if (isAdminBusy) return;
   const tariff = document.getElementById(`adm-plan-sel-${clientId}`)?.value || "basic";
   const paidRaw = document.getElementById(`adm-plan-paid-${clientId}`)?.value;
   const paid_amount_ils = paidRaw ? Number(paidRaw) : null;
+  isAdminBusy = true;
   try {
     const res = await apiRequest(`/admin/clients/${clientId}/plan`, {
       method: "POST",
@@ -922,10 +951,13 @@ window.admSubmitPlan = async function (clientId, renew) {
     await loadAdminOverview();
   } catch (err) {
     showToast(err.message);
+  } finally {
+    isAdminBusy = false;
   }
 };
 
 window.admSaveClientInfo = async function (clientId) {
+  if (isAdminBusy) return;
   const telegram_id = Number(document.getElementById(`adm-edit-tg-${clientId}`)?.value || 0);
   const phone = (document.getElementById(`adm-edit-phone-${clientId}`)?.value || "").trim();
   const full_name = (document.getElementById(`adm-edit-name-${clientId}`)?.value || "").trim();
@@ -934,6 +966,7 @@ window.admSaveClientInfo = async function (clientId) {
     showToast("Проверьте Telegram ID, имя и компанию");
     return;
   }
+  isAdminBusy = true;
   try {
     await apiRequest(`/admin/clients/${clientId}`, {
       method: "PATCH",
@@ -943,15 +976,19 @@ window.admSaveClientInfo = async function (clientId) {
     await loadAdminOverview();
   } catch (err) {
     showToast(err.message);
+  } finally {
+    isAdminBusy = false;
   }
 };
 
-window.admDeleteClient = function (clientId, companyName) {
+window.admDeleteClient = function (clientId) {
   const typed = (document.getElementById(`adm-del-confirm-${clientId}`)?.value || "").trim();
   if (typed !== String(clientId)) {
     showToast(`Для защиты введите число ${clientId} в поле подтверждения`);
     return;
   }
+  const cl = (adminOverviewData?.clients || []).find((x) => x.id === clientId);
+  const companyName = cl ? cl.company_name : `#${clientId}`;
   nativeConfirm(`Удалить клиента #${clientId} «${companyName}» и ВСЕ его кампании, лиды и транзакции?`, async () => {
     try {
       await apiRequest(`/admin/clients/${clientId}`, { method: "DELETE" });
@@ -971,6 +1008,7 @@ document.getElementById("adm-close-add-client").addEventListener("click", () => 
   document.getElementById("adm-add-client-box").classList.add("hidden");
 });
 document.getElementById("adm-submit-add-client").addEventListener("click", async () => {
+  if (isAdminBusy) return;
   const telegram_id = Number(document.getElementById("adm-new-tgid").value || 0);
   const full_name = document.getElementById("adm-new-name").value.trim();
   const company_name = document.getElementById("adm-new-company").value.trim();
@@ -980,6 +1018,7 @@ document.getElementById("adm-submit-add-client").addEventListener("click", async
     showToast("Заполните Telegram ID, имя и компанию");
     return;
   }
+  isAdminBusy = true;
   try {
     const res = await apiRequest("/admin/clients", {
       method: "POST",
@@ -995,10 +1034,14 @@ document.getElementById("adm-submit-add-client").addEventListener("click", async
     await loadAdminOverview();
   } catch (err) {
     showToast(err.message);
+  } finally {
+    isAdminBusy = false;
   }
 });
 
 async function admExportExcel(period) {
+  if (isAdminBusy) return;
+  isAdminBusy = true;
   try {
     const res = await apiRequest("/admin/export-excel", {
       method: "POST",
@@ -1007,6 +1050,8 @@ async function admExportExcel(period) {
     showToast(`📊 Файл ${res.filename} отправлен вам в бот`);
   } catch (err) {
     showToast(err.message);
+  } finally {
+    isAdminBusy = false;
   }
 }
 
@@ -1461,6 +1506,7 @@ document.getElementById("pay-assist-btn").addEventListener("click", async () => 
   } catch (err) {
     showToast(err.message);
   } finally {
+    isAdminBusy = false;
     isPaymentBusy = false;
   }
 });
