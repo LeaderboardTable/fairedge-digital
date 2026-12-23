@@ -1,6 +1,7 @@
 const API_BASE = "https://hub-api.fairedge.digital/api";
 const MANIFEST_URL = "https://fairedge.digital/hub/tonconnect-manifest.json";
 const PACING_ORDER = ["paused", "slow", "normal", "fast"];
+const PACING_RU = { paused: "⏸ Пауза", slow: "🐢 -30%", normal: "⚡ 100%", fast: "🚀 +50%" };
 
 const tg = window.Telegram?.WebApp;
 if (tg) {
@@ -289,6 +290,33 @@ function esc(str) {
   }[m]));
 }
 
+function nativeConfirm(message, onConfirm) {
+  if (tg && typeof tg.showConfirm === "function") {
+    try {
+      tg.showConfirm(message, (ok) => { if (ok) onConfirm(); });
+      return;
+    } catch (_e) {}
+  }
+  if (window.confirm(message)) onConfirm();
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(`Скопировано: ${text}`)).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(`Скопировано: ${text}`); } catch (_e) {}
+  document.body.removeChild(ta);
+}
+
 function detectInitialLang() {
   const saved = localStorage.getItem("fe_hub_lang");
   if (saved && I18N[saved]) return saved;
@@ -302,8 +330,16 @@ let currentLang = detectInitialLang();
 let lastDashboardData = null;
 let lastLeadsItems = null;
 let selectedRegTariff = "basic";
-let modalMode = "budget_topup"; // budget_topup | tariff_upgrade | subscription_renew
+let modalMode = "budget_topup";
 let isPaymentBusy = false;
+
+// Состояние админ-панели
+let isAdminUser = false;
+let isAdminViewOpen = false;
+let adminOverviewData = null;
+let adminFilter = "all";
+const openAdminClientIds = new Set();
+const campStatCurrency = {}; // campId -> 'TON' | 'ILS'
 
 function t(key) {
   return I18N[currentLang]?.[key] ?? I18N.en[key] ?? key;
@@ -350,9 +386,7 @@ function applyLanguage(lang, rerender = true) {
     renderCampaigns(lastDashboardData.campaigns || []);
     renderDailyStats(lastDashboardData.daily_stats || []);
     renderTransactions(lastDashboardData.transactions || []);
-    if (lastLeadsItems !== null) {
-      renderLeads(lastLeadsItems);
-    }
+    if (lastLeadsItems !== null) renderLeads(lastLeadsItems);
   }
 }
 
@@ -366,9 +400,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.display = "block";
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => {
-    el.style.display = "none";
-  }, 3800);
+  window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3800);
 }
 
 async function apiRequest(path, options = {}) {
@@ -400,12 +432,8 @@ function encodeCommentPayloadBase64(comment) {
   cellBytes.set(textBytes, 6);
 
   const header = new Uint8Array([
-    0xb5, 0xee, 0x9c, 0x72,
-    0x41, 0x01, 0x01, 0x01, 0x00,
-    cellBytes.length,
-    0x00,
+    0xb5, 0xee, 0x9c, 0x72, 0x41, 0x01, 0x01, 0x01, 0x00, cellBytes.length, 0x00,
   ]);
-
   const body = new Uint8Array(header.length + cellBytes.length);
   body.set(header, 0);
   body.set(cellBytes, header.length);
@@ -413,9 +441,7 @@ function encodeCommentPayloadBase64(comment) {
   let crc = 0xffffffff;
   for (let i = 0; i < body.length; i++) {
     crc ^= body[i];
-    for (let j = 0; j < 8; j++) {
-      crc = (crc & 1) ? (0x82f63b78 ^ (crc >>> 1)) : (crc >>> 1);
-    }
+    for (let j = 0; j < 8; j++) crc = (crc & 1) ? (0x82f63b78 ^ (crc >>> 1)) : (crc >>> 1);
   }
   crc = (crc ^ 0xffffffff) >>> 0;
 
@@ -427,14 +453,13 @@ function encodeCommentPayloadBase64(comment) {
   full[body.length + 3] = (crc >>> 24) & 0xff;
 
   let binary = "";
-  for (let i = 0; i < full.length; i++) {
-    binary += String.fromCharCode(full[i]);
-  }
+  for (let i = 0; i < full.length; i++) binary += String.fromCharCode(full[i]);
   return btoa(binary);
 }
 
 function showOnboardingScreen() {
   document.getElementById("main-app").classList.add("hidden");
+  document.getElementById("admin-view").classList.add("hidden");
   document.getElementById("wallet-bar").classList.add("hidden");
   document.getElementById("onboarding-view").classList.remove("hidden");
 
@@ -447,8 +472,15 @@ function showOnboardingScreen() {
 
 function showMainApp() {
   document.getElementById("onboarding-view").classList.add("hidden");
-  document.getElementById("main-app").classList.remove("hidden");
-  document.getElementById("wallet-bar").classList.remove("hidden");
+  if (isAdminViewOpen) {
+    document.getElementById("main-app").classList.add("hidden");
+    document.getElementById("wallet-bar").classList.add("hidden");
+    document.getElementById("admin-view").classList.remove("hidden");
+  } else {
+    document.getElementById("admin-view").classList.add("hidden");
+    document.getElementById("main-app").classList.remove("hidden");
+    document.getElementById("wallet-bar").classList.remove("hidden");
+  }
 }
 
 function renderClientHeader(cl) {
@@ -483,6 +515,15 @@ function renderClientHeader(cl) {
 async function loadDashboard() {
   try {
     const data = await apiRequest("/me/dashboard");
+    isAdminUser = Boolean(data.is_admin);
+    const admBtn = document.getElementById("admin-toggle-btn");
+    if (isAdminUser) {
+      admBtn.classList.remove("hidden");
+    } else {
+      admBtn.classList.add("hidden");
+      isAdminViewOpen = false;
+    }
+
     showMainApp();
     lastDashboardData = data;
     renderClientHeader(data.client);
@@ -505,6 +546,487 @@ async function loadDashboard() {
     showToast(err.message);
   }
 }
+
+/* ==================== АДМИН-ПАНЕЛЬ ==================== */
+
+document.getElementById("admin-toggle-btn").addEventListener("click", async () => {
+  if (!isAdminUser) return;
+  isAdminViewOpen = !isAdminViewOpen;
+  const btn = document.getElementById("admin-toggle-btn");
+  btn.textContent = isAdminViewOpen ? "👤 Клиент" : "🛠 Админ";
+  btn.classList.toggle("active", isAdminViewOpen);
+  showMainApp();
+  if (isAdminViewOpen) {
+    await loadAdminOverview();
+  } else {
+    await loadDashboard();
+  }
+});
+
+async function loadAdminOverview() {
+  try {
+    const data = await apiRequest("/admin/overview");
+    adminOverviewData = data;
+    const s = data.summary || {};
+    document.getElementById("adm-kpi-clients").textContent = s.clients_count ?? 0;
+    document.getElementById("adm-kpi-balance").textContent = `${Number(s.total_balance_ils || 0).toFixed(0)} ₪`;
+    document.getElementById("adm-kpi-leads").textContent = `${s.leads_today ?? 0} / ${s.leads_total ?? 0}`;
+    document.getElementById("adm-kpi-ton").textContent = s.ton_rate_ils ? `${Number(s.ton_rate_ils).toFixed(2)} ₪` : "н/д";
+    renderAdminClients();
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+function getFilteredAdminClients() {
+  const list = adminOverviewData?.clients || [];
+  const q = (document.getElementById("adm-search-input").value || "").trim().toLowerCase();
+
+  return list.filter((c) => {
+    if (adminFilter === "new" && Number(c.balance_ils) > 0) return false;
+    if (adminFilter === "low") {
+      const burnSum = (c.campaigns || []).reduce((acc, x) => acc + Number(x.estimated_daily_burn || 0), 0);
+      const isLow = Number(c.balance_ils) < Math.max(150, burnSum * 2);
+      if (!isLow) return false;
+    }
+    if (adminFilter === "expiring" && Number(c.days_left) > 5) return false;
+
+    if (!q) return true;
+    const hay = [
+      c.id, c.company_name, c.full_name, c.phone, c.telegram_id, c.username,
+      ...(c.campaigns || []).map((x) => `${x.title} ${x.api_ingest_token}`),
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function renderAdminClients() {
+  const container = document.getElementById("adm-clients-list");
+  const clients = getFilteredAdminClients();
+  const tonRate = adminOverviewData?.summary?.ton_rate_ils || null;
+
+  if (!clients.length) {
+    container.innerHTML = `<div class="card empty-state">Клиентов по фильтру не найдено</div>`;
+    return;
+  }
+
+  container.innerHTML = clients.map((cl) => {
+    const isOpen = openAdminClientIds.has(cl.id);
+    const isNew = Number(cl.balance_ils) <= 0;
+    const isExp = Number(cl.days_left) <= 3;
+
+    const campsHtml = (cl.campaigns || []).length
+      ? cl.campaigns.map((cp) => {
+          const mode = PACING_ORDER.includes(cp.pacing_mode) ? cp.pacing_mode : "normal";
+          const idx = PACING_ORDER.indexOf(mode);
+          const curr = campStatCurrency[cp.id] || "TON";
+          return `
+            <div class="adm-camp-box">
+              <div class="card-row" style="margin-bottom:8px;">
+                <div>
+                  <div class="card-title">#${cp.id} ${esc(cp.title)}</div>
+                  <div class="card-sub">
+                    Расход: <b>${Number(cp.budget_spent_ils || 0).toFixed(1)} ₪</b> · Авто-темп: <b>${Number(cp.estimated_daily_burn || 0).toFixed(1)} ₪/д</b>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('${esc(cp.api_ingest_token)}')">📋 Токен</button>
+              </div>
+
+              <!-- Темп: ползунок + быстрые кнопки -->
+              <div style="margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8;">
+                  <span>Темп открутки</span>
+                  <b style="color:#34d399;">${PACING_RU[mode]}</b>
+                </div>
+                <input type="range" min="0" max="3" step="1" value="${idx}" class="adm-slider"
+                       onchange="admSetPacing(${cp.id}, PACING_ORDER[this.value])" />
+                <div class="pacing-pills">
+                  <button type="button" class="pace-pill ${mode === "paused" ? "active" : ""}" onclick="admSetPacing(${cp.id}, 'paused')">⏸</button>
+                  <button type="button" class="pace-pill ${mode === "slow" ? "active" : ""}" onclick="admSetPacing(${cp.id}, 'slow')">-30%</button>
+                  <button type="button" class="pace-pill ${mode === "normal" ? "active" : ""}" onclick="admSetPacing(${cp.id}, 'normal')">100%</button>
+                  <button type="button" class="pace-pill ${mode === "fast" ? "active" : ""}" onclick="admSetPacing(${cp.id}, 'fast')">+50%</button>
+                </div>
+              </div>
+
+              <!-- Ввод расхода за вчера (/add_stat) с переключателем TON / ₪ -->
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:11px; color:#cbd5e1; font-weight:600;">Расход за день</span>
+                <div class="curr-toggle">
+                  <button type="button" class="curr-btn ${curr === "TON" ? "active" : ""}" onclick="admSetCampCurr(${cp.id}, 'TON')">TON</button>
+                  <button type="button" class="curr-btn ${curr === "ILS" ? "active" : ""}" onclick="admSetCampCurr(${cp.id}, 'ILS')">₪</button>
+                </div>
+              </div>
+              <div class="adm-row-3">
+                <input type="number" step="0.01" min="0" id="adm-spend-${cp.id}" class="form-input"
+                       placeholder="${curr === "TON" ? "TON" : "₪"}"
+                       oninput="admUpdateConvHint(${cp.id})" />
+                <input type="number" min="0" id="adm-imps-${cp.id}" class="form-input" placeholder="Показы" />
+                <input type="number" min="0" id="adm-clicks-${cp.id}" class="form-input" placeholder="Клики" />
+              </div>
+              <div class="adm-conv-hint" id="adm-conv-${cp.id}">
+                ${curr === "TON" && tonRate ? `Курс: 1 TON ≈ ${tonRate.toFixed(2)} ₪` : "Ввод напрямую в шекелях (₪)"}
+              </div>
+              <button type="button" class="btn btn-outline-emerald btn-sm btn-full" onclick="admSubmitStat(${cp.id})">
+                📉 Списать расход и пересчитать темп
+              </button>
+            </div>
+          `;
+        }).join("")
+      : `<div class="card-sub" style="margin-bottom:8px;">Кампаний пока нет</div>`;
+
+    const dangerCampsHtml = (cl.campaigns || []).map((cp) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <span style="font-size:12px; color:#e2e8f0;">#${cp.id} ${esc(cp.title)}</span>
+        <button type="button" class="btn-danger-ghost" onclick="admDeleteCampaign(${cp.id}, '${esc(cp.title)}')">Удалить кампанию</button>
+      </div>
+    `).join("");
+
+    return `
+      <div class="adm-client-card">
+        <div class="adm-client-head" onclick="admToggleClient(${cl.id})">
+          <div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <b>#${cl.id} ${esc(cl.company_name)}</b>
+              ${isNew ? '<span class="adm-badge-new">Новый</span>' : ""}
+              ${isExp ? '<span class="adm-badge-warn">Продлить</span>' : ""}
+            </div>
+            <div class="card-sub">
+              ${esc(cl.full_name)} · ${esc(cl.tariff_name)} (${cl.days_left} дн.) · Лиды: ${cl.leads_new}/${cl.leads_total}
+            </div>
+          </div>
+          <div style="text-align:right; white-space:nowrap;">
+            <div style="font-weight:700; color:${Number(cl.balance_ils) > 0 ? "#34d399" : "#f87171"};">${Number(cl.balance_ils).toFixed(1)} ₪</div>
+            <div style="font-size:11px; color:#94a3b8;">${isOpen ? "▲ свернуть" : "▼ открыть"}</div>
+          </div>
+        </div>
+
+        ${isOpen ? `
+          <div class="adm-client-body">
+            <div class="card-sub" style="margin-top:10px; line-height:1.5;">
+              TG ID: <code>${cl.telegram_id}</code> ${cl.username ? `(@${esc(cl.username)})` : ""} · Тел: <code>${esc(cl.phone || "—")}</code><br/>
+              Лимит месяца: <b>${cl.monthly_budget_added_ils} / ${cl.monthly_budget_limit_ils} ₪</b> · До: <b>${esc((cl.cycle_end || "—").slice(0, 10))}</b>
+            </div>
+
+            <!-- Блок 1: Кампании и расход -->
+            <div class="adm-subblock">
+              <div class="adm-sub-title">
+                <span>Кампании (${(cl.campaigns || []).length})</span>
+                <button type="button" class="btn btn-outline-emerald btn-sm" onclick="admToggleNewCamp(${cl.id})">+ Кампания</button>
+              </div>
+              <div id="adm-newcamp-box-${cl.id}" class="hidden" style="margin-bottom:10px;">
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="adm-newcamp-title-${cl.id}" class="form-input" placeholder="Название новой кампании" />
+                  <button type="button" class="btn btn-primary btn-sm" onclick="admCreateCampaign(${cl.id})">OK</button>
+                </div>
+              </div>
+              ${campsHtml}
+            </div>
+
+            <!-- Блок 2: Баланс (/topup) -->
+            <div class="adm-subblock">
+              <div class="adm-sub-title"><span>Баланс (пополнение / корректировка)</span></div>
+              <div class="presets" style="margin-bottom:8px;">
+                <button type="button" class="preset-btn" onclick="admSetTopupVal(${cl.id}, 500)">+500 ₪</button>
+                <button type="button" class="preset-btn" onclick="admSetTopupVal(${cl.id}, 1000)">+1000 ₪</button>
+                <button type="button" class="preset-btn" onclick="admSetTopupVal(${cl.id}, 1500)">+1500 ₪</button>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input type="number" step="0.01" id="adm-topup-${cl.id}" class="form-input" placeholder="Сумма ₪ (можно с минусом)" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="admSubmitTopup(${cl.id})">Применить</button>
+              </div>
+              <div class="adm-check-row">
+                <label><input type="checkbox" id="adm-topup-notify-${cl.id}" checked /> Уведомить клиента</label>
+                <label><input type="checkbox" id="adm-topup-limit-${cl.id}" checked /> В лимит месяца</label>
+              </div>
+            </div>
+
+            <!-- Блок 3: Тариф и продление (/set_plan) -->
+            <div class="adm-subblock">
+              <div class="adm-sub-title"><span>Тариф и продление (в т.ч. со скидкой)</span></div>
+              <div class="adm-row-2">
+                <select id="adm-plan-sel-${cl.id}" class="form-input">
+                  <option value="basic" ${cl.tariff === "basic" ? "selected" : ""}>Basic (1200 ₪ / до 2500)</option>
+                  <option value="growth" ${cl.tariff === "growth" ? "selected" : ""}>Growth (1600 ₪ / до 6000)</option>
+                  <option value="scale" ${cl.tariff === "scale" ? "selected" : ""}>Scale (2100 ₪ / до 12000)</option>
+                </select>
+                <input type="number" min="0" step="10" id="adm-plan-paid-${cl.id}" class="form-input" placeholder="Оплачено ₪ (в Excel)" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="admSubmitPlan(${cl.id}, false)">Сменить тариф</button>
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="admSubmitPlan(${cl.id}, true)">🔄 Продлить +30 дн.</button>
+              </div>
+            </div>
+
+            <!-- Блок 4: Аккуратная опасная зона (скрыта по умолчанию) -->
+            <details class="danger-zone">
+              <summary><span>⚙️ Редактирование и удаление</span><span>▾</span></summary>
+              <div class="danger-zone-inner">
+                <div style="margin:10px 0;">
+                  <div class="form-label">Изменить контакты / Telegram ID клиента</div>
+                  <div class="adm-row-2">
+                    <input type="number" id="adm-edit-tg-${cl.id}" class="form-input" value="${cl.telegram_id}" placeholder="Telegram ID" />
+                    <input type="text" id="adm-edit-phone-${cl.id}" class="form-input" value="${esc(cl.phone || "")}" placeholder="Телефон" />
+                  </div>
+                  <div class="adm-row-2">
+                    <input type="text" id="adm-edit-name-${cl.id}" class="form-input" value="${esc(cl.full_name)}" placeholder="Имя" />
+                    <input type="text" id="adm-edit-comp-${cl.id}" class="form-input" value="${esc(cl.company_name)}" placeholder="Компания" />
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="admSaveClientInfo(${cl.id})">💾 Сохранить данные клиента</button>
+                </div>
+
+                ${dangerCampsHtml ? `<div style="margin:12px 0;"><div class="form-label" style="color:#fca5a5;">Удаление кампаний</div>${dangerCampsHtml}</div>` : ""}
+
+                ${!cl.is_self_admin ? `
+                  <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(248,113,113,0.2);">
+                    <div class="form-label" style="color:#fca5a5;">Удалить клиента полностью (введите ID <b>${cl.id}</b> для разблокировки)</div>
+                    <div style="display:flex; gap:6px;">
+                      <input type="number" id="adm-del-confirm-${cl.id}" class="form-input" placeholder="Введите ${cl.id}" />
+                      <button type="button" class="btn-danger-ghost" style="white-space:nowrap;" onclick="admDeleteClient(${cl.id}, '${esc(cl.company_name)}')">🗑 Удалить</button>
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+window.admToggleClient = function (clientId) {
+  if (openAdminClientIds.has(clientId)) openAdminClientIds.delete(clientId);
+  else openAdminClientIds.add(clientId);
+  renderAdminClients();
+};
+
+window.admSetCampCurr = function (campId, curr) {
+  campStatCurrency[campId] = curr;
+  renderAdminClients();
+};
+
+window.admUpdateConvHint = function (campId) {
+  const hintEl = document.getElementById(`adm-conv-${campId}`);
+  const val = Number(document.getElementById(`adm-spend-${campId}`)?.value || 0);
+  const curr = campStatCurrency[campId] || "TON";
+  const rate = adminOverviewData?.summary?.ton_rate_ils;
+  if (!hintEl) return;
+  if (curr === "TON") {
+    if (rate && val > 0) hintEl.textContent = `${val} TON × ${rate.toFixed(2)} ≈ ${(val * rate).toFixed(2)} ₪`;
+    else if (rate) hintEl.textContent = `Курс: 1 TON ≈ ${rate.toFixed(2)} ₪`;
+    else hintEl.textContent = "Курс загрузится при отправке (или переключите на ₪)";
+  } else {
+    hintEl.textContent = val > 0 ? `Будет списано: ${val.toFixed(2)} ₪` : "Ввод напрямую в шекелях (₪)";
+  }
+};
+
+window.admSetPacing = async function (campId, mode) {
+  try {
+    const res = await apiRequest(`/admin/campaigns/${campId}/pacing`, {
+      method: "PATCH",
+      body: JSON.stringify({ pacing_mode: mode }),
+    });
+    showToast(`Темп: ${PACING_RU[mode]} (${res.estimated_daily_burn} ₪/д)`);
+    await loadAdminOverview();
+  } catch (err) {
+    showToast(err.message);
+  }
+};
+
+window.admSubmitStat = async function (campId) {
+  const spend = Number(document.getElementById(`adm-spend-${campId}`)?.value || 0);
+  const imps = Number(document.getElementById(`adm-imps-${campId}`)?.value || 0);
+  const clicks = Number(document.getElementById(`adm-clicks-${campId}`)?.value || 0);
+  const curr = campStatCurrency[campId] || "TON";
+  if (spend <= 0 && imps <= 0 && clicks <= 0) {
+    showToast("Введите расход, показы или клики");
+    return;
+  }
+  try {
+    const res = await apiRequest(`/admin/campaigns/${campId}/stat`, {
+      method: "POST",
+      body: JSON.stringify({ spend_amount: spend, currency: curr, impressions: imps, clicks }),
+    });
+    showToast(`Списано ${res.spend_ils} ₪ · Новый темп: ${res.estimated_daily_burn} ₪/д`);
+    await loadAdminOverview();
+  } catch (err) {
+    showToast(err.message);
+  }
+};
+
+window.admToggleNewCamp = function (clientId) {
+  const box = document.getElementById(`adm-newcamp-box-${clientId}`);
+  if (box) box.classList.toggle("hidden");
+};
+
+window.admCreateCampaign = async function (clientId) {
+  const input = document.getElementById(`adm-newcamp-title-${clientId}`);
+  const title = (input?.value || "").trim();
+  if (title.length < 2) { showToast("Введите название кампании"); return; }
+  try {
+    const res = await apiRequest(`/admin/clients/${clientId}/campaigns`, {
+      method: "POST",
+      body: JSON.stringify({ title, platform: "telegram" }),
+    });
+    showToast(`Кампания #${res.id} создана (${res.api_ingest_token})`);
+    await loadAdminOverview();
+  } catch (err) {
+    showToast(err.message);
+  }
+};
+
+window.admDeleteCampaign = function (campId, title) {
+  nativeConfirm(`Точно удалить кампанию #${campId} «${title}»? Статистика по ней будет удалена.`, async () => {
+    try {
+      await apiRequest(`/admin/campaigns/${campId}`, { method: "DELETE" });
+      showToast(`Кампания #${campId} удалена`);
+      await loadAdminOverview();
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+};
+
+window.admSetTopupVal = function (clientId, amount) {
+  const el = document.getElementById(`adm-topup-${clientId}`);
+  if (el) el.value = amount;
+};
+
+window.admSubmitTopup = async function (clientId) {
+  const amount = Number(document.getElementById(`adm-topup-${clientId}`)?.value || 0);
+  if (!amount) { showToast("Укажите сумму"); return; }
+  const notify_client = Boolean(document.getElementById(`adm-topup-notify-${clientId}`)?.checked);
+  const count_in_limit = Boolean(document.getElementById(`adm-topup-limit-${clientId}`)?.checked);
+  try {
+    await apiRequest(`/admin/clients/${clientId}/topup`, {
+      method: "POST",
+      body: JSON.stringify({ amount_ils: amount, notify_client, count_in_limit }),
+    });
+    showToast(`Баланс обновлён (${amount > 0 ? "+" : ""}${amount} ₪)`);
+    await loadAdminOverview();
+  } catch (err) {
+    showToast(err.message);
+  }
+};
+
+window.admSubmitPlan = async function (clientId, renew) {
+  const tariff = document.getElementById(`adm-plan-sel-${clientId}`)?.value || "basic";
+  const paidRaw = document.getElementById(`adm-plan-paid-${clientId}`)?.value;
+  const paid_amount_ils = paidRaw ? Number(paidRaw) : null;
+  try {
+    const res = await apiRequest(`/admin/clients/${clientId}/plan`, {
+      method: "POST",
+      body: JSON.stringify({ tariff, renew, paid_amount_ils }),
+    });
+    showToast(renew ? `Продлено до ${res.cycle_end} (${tariff.toUpperCase()})` : `Тариф изменён на ${tariff.toUpperCase()}`);
+    await loadAdminOverview();
+  } catch (err) {
+    showToast(err.message);
+  }
+};
+
+window.admSaveClientInfo = async function (clientId) {
+  const telegram_id = Number(document.getElementById(`adm-edit-tg-${clientId}`)?.value || 0);
+  const phone = (document.getElementById(`adm-edit-phone-${clientId}`)?.value || "").trim();
+  const full_name = (document.getElementById(`adm-edit-name-${clientId}`)?.value || "").trim();
+  const company_name = (document.getElementById(`adm-edit-comp-${clientId}`)?.value || "").trim();
+  if (!telegram_id || full_name.length < 2 || company_name.length < 2) {
+    showToast("Проверьте Telegram ID, имя и компанию");
+    return;
+  }
+  try {
+    await apiRequest(`/admin/clients/${clientId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ telegram_id, phone, full_name, company_name }),
+    });
+    showToast("Данные клиента сохранены");
+    await loadAdminOverview();
+  } catch (err) {
+    showToast(err.message);
+  }
+};
+
+window.admDeleteClient = function (clientId, companyName) {
+  const typed = (document.getElementById(`adm-del-confirm-${clientId}`)?.value || "").trim();
+  if (typed !== String(clientId)) {
+    showToast(`Для защиты введите число ${clientId} в поле подтверждения`);
+    return;
+  }
+  nativeConfirm(`Удалить клиента #${clientId} «${companyName}» и ВСЕ его кампании, лиды и транзакции?`, async () => {
+    try {
+      await apiRequest(`/admin/clients/${clientId}`, { method: "DELETE" });
+      openAdminClientIds.delete(clientId);
+      showToast(`Клиент #${clientId} удалён`);
+      await loadAdminOverview();
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+};
+
+document.getElementById("adm-open-add-client").addEventListener("click", () => {
+  document.getElementById("adm-add-client-box").classList.toggle("hidden");
+});
+document.getElementById("adm-close-add-client").addEventListener("click", () => {
+  document.getElementById("adm-add-client-box").classList.add("hidden");
+});
+document.getElementById("adm-submit-add-client").addEventListener("click", async () => {
+  const telegram_id = Number(document.getElementById("adm-new-tgid").value || 0);
+  const full_name = document.getElementById("adm-new-name").value.trim();
+  const company_name = document.getElementById("adm-new-company").value.trim();
+  const phone = document.getElementById("adm-new-phone").value.trim() || null;
+  const tariff = document.getElementById("adm-new-tariff").value;
+  if (!telegram_id || full_name.length < 2 || company_name.length < 2) {
+    showToast("Заполните Telegram ID, имя и компанию");
+    return;
+  }
+  try {
+    const res = await apiRequest("/admin/clients", {
+      method: "POST",
+      body: JSON.stringify({ telegram_id, full_name, company_name, phone, tariff }),
+    });
+    document.getElementById("adm-add-client-box").classList.add("hidden");
+    document.getElementById("adm-new-tgid").value = "";
+    document.getElementById("adm-new-name").value = "";
+    document.getElementById("adm-new-company").value = "";
+    document.getElementById("adm-new-phone").value = "";
+    openAdminClientIds.add(res.client_id);
+    showToast(`Клиент #${res.client_id} добавлен`);
+    await loadAdminOverview();
+  } catch (err) {
+    showToast(err.message);
+  }
+});
+
+async function admExportExcel(period) {
+  try {
+    const res = await apiRequest("/admin/export-excel", {
+      method: "POST",
+      body: JSON.stringify({ period }),
+    });
+    showToast(`📊 Файл ${res.filename} отправлен вам в бот`);
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+document.getElementById("adm-export-cur").addEventListener("click", () => admExportExcel("current"));
+document.getElementById("adm-export-prev").addEventListener("click", () => admExportExcel("previous"));
+document.getElementById("adm-refresh-btn").addEventListener("click", async () => {
+  await loadAdminOverview();
+  showToast("Админ-панель обновлена");
+});
+document.getElementById("adm-search-input").addEventListener("input", renderAdminClients);
+document.querySelectorAll(".adm-filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".adm-filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    adminFilter = btn.dataset.filter;
+    renderAdminClients();
+  });
+});
+
+/* ==================== КЛИЕНТСКИЙ КАБИНЕТ ==================== */
 
 function renderCampaigns(campaigns) {
   const container = document.getElementById("campaigns-list");
@@ -566,9 +1088,7 @@ function renderCampaigns(campaigns) {
 window.stepPacing = function (campaignId, currentMode, delta) {
   const idx = PACING_ORDER.indexOf(currentMode);
   const nextIdx = idx + delta;
-  if (nextIdx >= 0 && nextIdx < PACING_ORDER.length) {
-    window.setCampaignPacing(campaignId, PACING_ORDER[nextIdx]);
-  }
+  if (nextIdx >= 0 && nextIdx < PACING_ORDER.length) window.setCampaignPacing(campaignId, PACING_ORDER[nextIdx]);
 };
 
 window.setCampaignPacing = async function (campaignId, newMode) {
@@ -585,7 +1105,7 @@ window.setCampaignPacing = async function (campaignId, newMode) {
 };
 
 window.deleteCampaign = function (campaignId) {
-  const runDelete = async () => {
+  nativeConfirm(t("confirm_delete_camp"), async () => {
     try {
       await apiRequest(`/me/campaigns/${campaignId}`, { method: "DELETE" });
       showToast(t("camp_deleted"));
@@ -593,21 +1113,7 @@ window.deleteCampaign = function (campaignId) {
     } catch (err) {
       showToast(err.message);
     }
-  };
-
-  if (tg && typeof tg.showConfirm === "function") {
-    try {
-      tg.showConfirm(t("confirm_delete_camp"), (confirmed) => {
-        if (confirmed) runDelete();
-      });
-      return;
-    } catch (_e) {
-      // Fallback for older Telegram clients
-    }
-  }
-  if (window.confirm(t("confirm_delete_camp"))) {
-    runDelete();
-  }
+  });
 };
 
 function renderDailyStats(stats) {
@@ -753,14 +1259,10 @@ document.getElementById("reg-submit-btn").addEventListener("click", async () => 
   }
 });
 
-// Создание кампании
+// Создание кампании клиентом
 const createCampBox = document.getElementById("create-camp-box");
-document.getElementById("open-create-camp-btn").addEventListener("click", () => {
-  createCampBox.classList.toggle("hidden");
-});
-document.getElementById("create-camp-cancel").addEventListener("click", () => {
-  createCampBox.classList.add("hidden");
-});
+document.getElementById("open-create-camp-btn").addEventListener("click", () => createCampBox.classList.toggle("hidden"));
+document.getElementById("create-camp-cancel").addEventListener("click", () => createCampBox.classList.add("hidden"));
 document.getElementById("create-camp-submit").addEventListener("click", async () => {
   const title = document.getElementById("new-camp-title").value.trim();
   if (title.length < 2) return;
@@ -782,7 +1284,7 @@ document.getElementById("create-camp-submit").addEventListener("click", async ()
   }
 });
 
-// Переключение языка и вкладок
+// Языки и вкладки
 document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang, true));
 });
@@ -804,7 +1306,7 @@ document.getElementById("refresh-btn").addEventListener("click", () => {
   showToast(t("refresh_done"));
 });
 
-// Модальное окно оплаты (Бюджет / Апгрейд / Продление)
+// Модальное окно оплаты
 const modal = document.getElementById("topup-modal");
 const amountInput = document.getElementById("topup-amount-input");
 
@@ -865,9 +1367,7 @@ document.getElementById("renew-plan-btn").addEventListener("click", () => openPa
 document.getElementById("upgrade-plan-btn").addEventListener("click", () => openPaymentModal("tariff_upgrade"));
 document.getElementById("limit-upgrade-btn").addEventListener("click", () => openPaymentModal("tariff_upgrade"));
 document.getElementById("close-topup-btn").addEventListener("click", () => modal.classList.remove("open"));
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.classList.remove("open");
-});
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
 document.querySelectorAll(".preset-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -880,18 +1380,11 @@ document.querySelectorAll(".preset-btn").forEach((btn) => {
 document.getElementById("pay-ton-btn").addEventListener("click", async () => {
   if (isPaymentBusy) return;
   const amountIls = Number(amountInput.value);
-  if (!amountIls || amountIls < 20) {
-    showToast(t("min_amount"));
-    return;
-  }
+  if (!amountIls || amountIls < 20) { showToast(t("min_amount")); return; }
 
   isPaymentBusy = true;
   try {
-    if (!tonConnectUI.connected) {
-      await tonConnectUI.openModal();
-      return;
-    }
-
+    if (!tonConnectUI.connected) { await tonConnectUI.openModal(); return; }
     const invoice = await apiRequest("/payments/ton/init", {
       method: "POST",
       body: JSON.stringify({ amount_ils: amountIls }),
@@ -899,24 +1392,18 @@ document.getElementById("pay-ton-btn").addEventListener("click", async () => {
 
     const tx = {
       validUntil: Math.floor(Date.now() / 1000) + 600,
-      messages: [
-        {
-          address: invoice.recipient_wallet,
-          amount: invoice.amount_nanoton,
-          payload: encodeCommentPayloadBase64(invoice.payment_memo),
-        },
-      ],
+      messages: [{
+        address: invoice.recipient_wallet,
+        amount: invoice.amount_nanoton,
+        payload: encodeCommentPayloadBase64(invoice.payment_memo),
+      }],
     };
-
     await tonConnectUI.sendTransaction(tx);
     modal.classList.remove("open");
     showToast(`${t("tx_sent")} (${invoice.payment_memo})`);
     setTimeout(loadDashboard, 16000);
   } catch (err) {
-    if (err.status === 402) {
-      showTariffLimitWarning(err.data);
-      return;
-    }
+    if (err.status === 402) { showTariffLimitWarning(err.data); return; }
     showToast(err.message || t("tx_cancelled"));
   } finally {
     isPaymentBusy = false;
@@ -926,18 +1413,11 @@ document.getElementById("pay-ton-btn").addEventListener("click", async () => {
 async function startMorningPayment(group) {
   if (isPaymentBusy) return;
   const cl = lastDashboardData?.client || {};
-  const payload = {
-    group,
-    lang: currentLang,
-    purpose: modalMode,
-  };
+  const payload = { group, lang: currentLang, purpose: modalMode };
 
   if (modalMode === "budget_topup") {
     const amountIls = Number(amountInput.value);
-    if (!amountIls || amountIls < 20) {
-      showToast(t("min_amount"));
-      return;
-    }
+    if (!amountIls || amountIls < 20) { showToast(t("min_amount")); return; }
     payload.amount_ils = amountIls;
   } else if (modalMode === "tariff_upgrade") {
     payload.target_tariff = cl.next_tariff;
@@ -952,16 +1432,10 @@ async function startMorningPayment(group) {
       body: JSON.stringify(payload),
     });
     modal.classList.remove("open");
-    if (tg?.openLink) {
-      tg.openLink(res.url);
-    } else {
-      window.open(res.url, "_blank");
-    }
+    if (tg?.openLink) tg.openLink(res.url);
+    else window.open(res.url, "_blank");
   } catch (err) {
-    if (err.status === 402) {
-      showTariffLimitWarning(err.data);
-      return;
-    }
+    if (err.status === 402) { showTariffLimitWarning(err.data); return; }
     showToast(err.message);
   } finally {
     isPaymentBusy = false;
@@ -980,11 +1454,7 @@ document.getElementById("pay-assist-btn").addEventListener("click", async () => 
   try {
     await apiRequest("/payments/ton/assist", {
       method: "POST",
-      body: JSON.stringify({
-        preferred_method: "credit_card",
-        amount_ils: amountIls,
-        comment: `${modalMode} (${currentLang.toUpperCase()})`,
-      }),
+      body: JSON.stringify({ preferred_method: "credit_card", amount_ils: amountIls, comment: `${modalMode} (${currentLang.toUpperCase()})` }),
     });
     modal.classList.remove("open");
     showToast(t("assist_sent"));
@@ -995,7 +1465,6 @@ document.getElementById("pay-assist-btn").addEventListener("click", async () => 
   }
 });
 
-// Проверка возврата после оплаты Morning
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get("payment") === "success") {
   setTimeout(() => showToast(t("payment_success_toast")), 600);
